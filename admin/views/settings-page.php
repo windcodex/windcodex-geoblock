@@ -300,6 +300,11 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 										'desc'  => __( 'Before SKU and category info', 'windcodex-geoblock' ),
 										'icon'  => 'bottom',
 									),
+									'shortcode'    => array(
+										'label' => __( 'Shortcode Only', 'windcodex-geoblock' ),
+										'desc'  => __( 'No automatic message. Use [geoblock_product_message]', 'windcodex-geoblock' ),
+										'icon'  => 'code',
+									),
 								);
 							foreach ( $gg_positions as $gg_pos_val => $gg_pos ) :
 								$gg_pos_sel = ( $gg_message_position === $gg_pos_val );
@@ -310,17 +315,22 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 									value="<?php echo esc_attr( $gg_pos_val ); ?>"
 									class="screen-reader-text gg-position-radio"
 									<?php checked( $gg_message_position, $gg_pos_val ); ?>>
+								<?php if ( 'code' === $gg_pos['icon'] ) : ?>
+								<span class="gg-pos-code" aria-hidden="true">[&nbsp;&nbsp;]</span>
+								<?php else : ?>
 								<span class="gg-pos-preview">
 									<span class="gg-pos-line gg-pos-line-title <?php echo in_array( $gg_pos['icon'], array( 'top' ), true ) ? 'gg-pos-line-active' : ''; ?>"></span>
 									<span class="gg-pos-line gg-pos-line-sub <?php echo in_array( $gg_pos['icon'], array( 'middle-top' ), true ) ? 'gg-pos-line-active' : ''; ?>"></span>
 									<span class="gg-pos-line gg-pos-line-price <?php echo in_array( $gg_pos['icon'], array( 'middle' ), true ) ? 'gg-pos-line-active' : ''; ?>"></span>
 									<span class="gg-pos-line gg-pos-line-cart <?php echo in_array( $gg_pos['icon'], array( 'bottom' ), true ) ? 'gg-pos-line-active' : ''; ?>"></span>
 								</span>
+								<?php endif; ?>
 								<span class="gg-pos-label"><?php echo esc_html( $gg_pos['label'] ); ?></span>
 								<span class="gg-pos-desc"><?php echo esc_html( $gg_pos['desc'] ); ?></span>
 							</label>
 							<?php endforeach; ?>
 						</div>
+						<p class="gg-field-hint"><?php esc_html_e( 'Building product pages with a page builder or a block theme? Choose Shortcode Only and place [geoblock_product_message] where the message should appear, so it is never shown twice.', 'windcodex-geoblock' ); ?></p>
 					</div>
 				</div>
 				</div>

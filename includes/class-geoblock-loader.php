@@ -94,8 +94,12 @@ class GeoBlock_Loader {
 			'after_price'  => 21,  // After price (WC: 20), before excerpt (WC: 25).
 			'after_cart'   => 35,  // After add-to-cart (WC: 30), before meta (WC: 40).
 		);
-		$gg_priority = $gg_position_map[ $gg_msg_position ] ?? 6;
-		$this->add_action( 'woocommerce_single_product_summary', $frontend, 'maybe_show_restriction_notice', $gg_priority );
+		// "shortcode": no automatic message, so [geoblock_product_message] placed in a
+		// page builder or block template is the only one shown.
+		if ( 'shortcode' !== $gg_msg_position ) {
+			$gg_priority = $gg_position_map[ $gg_msg_position ] ?? $gg_position_map['after_title'];
+			$this->add_action( 'woocommerce_single_product_summary', $frontend, 'maybe_show_restriction_notice', $gg_priority );
+		}
 		$this->add_action( 'template_redirect',                   $frontend, 'block_restricted_product_page', 10 );
 
 		// --- Public assets ---

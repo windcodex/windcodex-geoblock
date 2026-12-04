@@ -67,7 +67,7 @@ class GeoBlock_Admin {
 	public function sanitize_settings( array $input ): array {
 		$clean = array();
 
-		$clean['message_position']  = in_array( $input['message_position'] ?? '', array( 'before_title', 'after_title', 'after_price', 'after_cart' ), true )
+		$clean['message_position']  = in_array( $input['message_position'] ?? '', array( 'before_title', 'after_title', 'after_price', 'after_cart', 'shortcode' ), true )
 			? $input['message_position']
 			: 'after_title';
 		$clean['force_geolocation'] = ( ( $input['force_geolocation'] ?? '' ) === 'yes' ) ? 'yes' : 'no';

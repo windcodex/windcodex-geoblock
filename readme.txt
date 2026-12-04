@@ -3,7 +3,7 @@ Contributors: windcodex
 Tags: woocommerce, country restriction, geo blocking, woocommerce country restrictions, restrict products by country
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3
@@ -42,7 +42,7 @@ Product stays visible in the catalog. On the product page, the Add to Cart butto
 * **Per-product country rules** – Set include or exclude rules on any product from the product edit screen, with a searchable country selector and live rule summary.
 * **Include or Exclude mode** – Whitelist specific countries (only they can buy) or blacklist countries (everyone except them can buy).
 * **Custom restriction message** – Write your own HTML message with links, bold text, or any WordPress-allowed markup.
-* **Configurable message position** – Place the restriction notice above the title, below the title, after the description, or before product meta.
+* **Configurable message position** – Place the restriction notice above the title, below the title, after the description or before product meta, or choose **Shortcode Only** to show it only where you add the shortcode.
 * **Redirect on restriction** – In Hide mode, send restricted visitors to any URL instead of a 404 page.
 * **Cart & checkout protection** – Restricted products added to cart before a rule was applied are automatically removed, with a clear customer notice.
 * **Server-side add-to-cart validation** – Blocks direct POST, REST API, and AJAX add-to-cart attempts. Not just client-side.
@@ -253,6 +253,10 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 
 == Changelog ==
 
+= 1.2.0 =
+* Added: Message Position "Shortcode Only" option. It turns off the automatic restriction message, so [geoblock_product_message] placed in a page builder or block theme is the only one shown and the message never appears twice.
+* Improved: Tested with WordPress 7.1, WooCommerce 11.3 and PHP 7.4 to 8.4.
+
 = 1.1.0 =
 * Added: `[geoblock_show]`, `[geoblock_hide]` and `[geoblock_country]` shortcodes to show or hide any content by visitor country.
 * Added: "Test as country" picker in the admin debug toolbar, plus an admin-bar reminder while testing.
@@ -302,6 +306,9 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 * Translation-ready with complete `.pot` file included.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a Shortcode Only message position for page builders and block themes. No database changes – safe to update.
 
 = 1.1.0 =
 Adds country content shortcodes, a Test as country picker, region presets, a search bot exemption and a setup health check. No database changes – safe to update.

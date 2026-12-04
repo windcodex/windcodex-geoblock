@@ -713,8 +713,14 @@
 /* ── Message Position Cards ─────────────────────────────────── */
 .gg-position-cards {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 12px;
+}
+@media screen and (max-width: 1280px) {
+	.gg-position-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 782px) {
+	.gg-position-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .gg-position-card {
 	display: flex;
@@ -759,6 +765,8 @@
 .gg-pos-line-sub    { width: 75%; }
 .gg-pos-line-price  { width: 50%; }
 .gg-pos-line-cart   { width: 100%; height: 7px; border-radius: 4px; }
+.gg-pos-code { padding: 10px 0 9px; font: 700 15px/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--gg-text-3); letter-spacing: 1px; }
+.gg-pos-selected .gg-pos-code { color: var(--gg-accent); }
 .gg-pos-line-active { background: var(--gg-accent) !important; }
 .gg-pos-selected .gg-pos-line-active { background: var(--gg-accent) !important; }
 
