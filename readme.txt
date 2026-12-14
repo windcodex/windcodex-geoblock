@@ -2,8 +2,8 @@
 Contributors: windcodex
 Tags: woocommerce, country restriction, geo blocking, woocommerce country restrictions, restrict products by country
 Requires at least: 6.9
-Tested up to: 7.1
-Stable tag: 1.2.0
+Tested up to: 7.2
+Stable tag: 1.2.1
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3
@@ -14,9 +14,19 @@ Restrict WooCommerce products by country: hide them, block purchase or sell only
 
 == Description ==
 
+**Sell where you can ship. Hide, block or limit products by country – automatically.**
+
 **WindCodex GeoBlock** lets you restrict WooCommerce products by country using WooCommerce's built-in geolocation – no paid API, no third-party service, no code required.
 
 Whether you need to comply with local laws, honour export restrictions, manage licensing territories, or simply limit shipping to countries you serve – GeoBlock gives you per-product country control in minutes.
+
+= How It Works =
+
+1. Install and activate the plugin.
+2. Go to **WooCommerce > GeoBlock** and choose a restriction mode.
+3. Open any product and find the **GeoBlock - Country Restrictions** meta box.
+4. Select Include or Exclude, choose your countries, and save.
+5. GeoBlock automatically detects each visitor's country and applies your rules in real time.
 
 = Why Store Owners Choose GeoBlock =
 
@@ -37,7 +47,7 @@ Product is hidden from the shop and search but remains accessible via its direct
 **Show Restriction Message**
 Product stays visible in the catalog. On the product page, the Add to Cart button and price are replaced with your custom HTML message – ideal for explaining regional availability without hiding the product entirely.
 
-= Key Features =
+= What's Included =
 
 * **Per-product country rules** – Set include or exclude rules on any product from the product edit screen, with a searchable country selector and live rule summary.
 * **Include or Exclude mode** – Whitelist specific countries (only they can buy) or blacklist countries (everyone except them can buy).
@@ -62,7 +72,7 @@ Product stays visible in the catalog. On the product page, the Add to Cart butto
 * **HPOS compatible** – Fully supports WooCommerce High-Performance Order Storage.
 * **Translation ready** – Complete `.pot` file included. Compatible with Loco Translate and WPML String Translation.
 
-= Plugin Compatibility =
+= Works With =
 
 Built-in compatibility for 6 popular plugins – no configuration needed:
 
@@ -73,7 +83,7 @@ Built-in compatibility for 6 popular plugins – no configuration needed:
 * **WP Rocket** – Product pages automatically excluded from page cache so every visitor gets the correct restricted or unrestricted version.
 * **Speed Optimizer by SiteGround** – Product pages bypass SiteGround's dynamic cache via `SGCACHENOCACHE` and `sgo_bypass_cache`.
 
-= Use Cases =
+= Who Uses GeoBlock =
 
 * Block alcohol or age-restricted products from countries where they are prohibited by law
 * Restrict physical goods to only the countries you ship to
@@ -109,14 +119,6 @@ Show or hide any content by the visitor's country:
 
 Pages that use these shortcodes are marked as not cacheable (`DONOTCACHEPAGE`) so one country never sees another country's version. Use the `geoblock_shortcode_disable_cache` filter to turn this off.
 
-= How It Works =
-
-1. Install and activate the plugin.
-2. Go to **WooCommerce > GeoBlock** and choose a restriction mode.
-3. Open any product and find the **GeoBlock - Country Restrictions** meta box.
-4. Select Include or Exclude, choose your countries, and save.
-5. GeoBlock automatically detects each visitor's country and applies your rules in real time.
-
 = Requirements =
 
 * WordPress 6.9 or higher
@@ -131,17 +133,38 @@ The free plugin is fully working. GeoBlock Pro adds bulk category rules, payment
 
 [See GeoBlock Pro](https://windcodex.com/product/woocommerce-country-restriction-plugin/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=geoblock)
 
-= More Free Plugins from WindCodex =
+= What It Keeps Safe =
 
-* [ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)
-* [ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)
-* [SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)
-* [Ops](https://wordpress.org/plugins/windcodex-ops/)
-* [Forge](https://wordpress.org/plugins/windcodex-forge/)
+* **Server-side checks** – restricted products are blocked on the server, not only in the browser.
+* **Permission-checked settings** – only users who can manage WooCommerce can change country rules.
+* **Safe messages** – restriction messages allow only WordPress-safe HTML.
+* **Stays on your server** – visitor IP addresses are used only to find the country, and no data is sent to external servers.
+
+= Documentation & Support =
+
+* 📖 [GeoBlock documentation](https://docs.windcodex.com/docs/geoblock) – setup guides and settings explained
+* 💬 [Support forum](https://wordpress.org/support/plugin/windcodex-geoblock/) – questions and problems, answered on WordPress.org
+* ⭐ [Leave a review](https://wordpress.org/support/plugin/windcodex-geoblock/reviews/#new-post) – it helps other store owners find the plugin
+
+= More Plugins by WindCodex =
+
+* **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
+* **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
+* **[SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)** – Switch to any user or log in as a customer in one click, with no passwords.
+
+Explore everything at [windcodex.com](https://windcodex.com/).
 
 = Privacy =
 
 GeoBlock uses the visitor's IP address solely to determine their country. No personal data is stored permanently. Detection results are cached in WooCommerce session storage and WordPress transients with a 1-hour TTL. No data is sent to external servers. This plugin does not collect, sell, or share any visitor data.
+
+= External Services =
+
+GeoBlock does not connect to any external service. Country detection uses WooCommerce's built-in geolocation. If you enable MaxMind GeoLite2 in WooCommerce, WooCommerce itself (not GeoBlock) downloads that database.
+
+= Bundled Third-Party Code =
+
+None. GeoBlock does not bundle third-party libraries, fonts or tracking scripts.
 
 == Installation ==
 
@@ -253,6 +276,11 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 
 == Changelog ==
 
+= 1.2.1 =
+* Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
+* Improved: Refreshed settings screen: tab icons, a short status summary at the top of each tab, a Save button in each section header and clearer messages.
+* Improved: Tested with WordPress 7.2 and WooCommerce 11.3.
+
 = 1.2.0 =
 * Added: Message Position "Shortcode Only" option. It turns off the automatic restriction message, so [geoblock_product_message] placed in a page builder or block theme is the only one shown and the message never appears twice.
 * Improved: Tested with WordPress 7.1, WooCommerce 11.3 and PHP 7.4 to 8.4.
@@ -306,6 +334,9 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 * Translation-ready with complete `.pot` file included.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Refreshed settings screen and tested with the latest WordPress and WooCommerce. No database changes – safe to update.
 
 = 1.2.0 =
 Adds a Shortcode Only message position for page builders and block themes. No database changes – safe to update.

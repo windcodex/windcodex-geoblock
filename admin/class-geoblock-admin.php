@@ -107,7 +107,7 @@ class GeoBlock_Admin {
 		check_ajax_referer( 'geoblock_save_settings', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-geoblock' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-geoblock' ) ), 403 );
 		}
 
 		$input = isset( $_POST['settings'] ) && is_array( $_POST['settings'] )
@@ -122,7 +122,7 @@ class GeoBlock_Admin {
 		update_option( 'geoblock_settings', $clean );
 
 		wp_send_json_success( array(
-			'message'  => __( 'Settings saved successfully.', 'windcodex-geoblock' ),
+			'message'  => __( 'Settings saved. Your changes are live.', 'windcodex-geoblock' ),
 			'settings' => $clean,
 		) );
 	}
@@ -133,7 +133,7 @@ class GeoBlock_Admin {
 		check_ajax_referer( 'geoblock_reset_settings', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-geoblock' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-geoblock' ) ), 403 );
 		}
 
 		$defaults = self::DEFAULTS;
@@ -142,7 +142,7 @@ class GeoBlock_Admin {
 		update_option( 'geoblock_settings', $defaults );
 
 		wp_send_json_success( array(
-			'message'  => __( 'Settings reset to defaults.', 'windcodex-geoblock' ),
+			'message'  => __( 'Settings reset. Default values are back.', 'windcodex-geoblock' ),
 			'settings' => $defaults,
 		) );
 	}
@@ -231,8 +231,17 @@ class GeoBlock_Admin {
 			'geoblock-admin',
 			GEOBLOCK_PLUGIN_URL . 'admin/assets/admin.css',
 			array(),
-			GEOBLOCK_VERSION
+			GEOBLOCK_VERSION . '.' . filemtime( GEOBLOCK_PLUGIN_DIR . 'admin/assets/admin.css' )
 		);
+
+		if ( $is_settings_page ) {
+			wp_enqueue_style(
+				'geoblock-pro-tab',
+				GEOBLOCK_PLUGIN_URL . 'admin/assets/pro-tab.css',
+				array( 'geoblock-admin' ),
+				GEOBLOCK_VERSION . '.' . filemtime( GEOBLOCK_PLUGIN_DIR . 'admin/assets/pro-tab.css' )
+			);
+		}
 
 		// JS + select2 only needed on product edit screen and settings page - not the list table.
 		if ( ! $is_product_edit && ! $is_settings_page ) {
@@ -243,7 +252,7 @@ class GeoBlock_Admin {
 			'geoblock-admin',
 			GEOBLOCK_PLUGIN_URL . 'admin/assets/admin.js',
 			array( 'jquery', 'select2' ),
-			GEOBLOCK_VERSION,
+			GEOBLOCK_VERSION . '.' . filemtime( GEOBLOCK_PLUGIN_DIR . 'admin/assets/admin.js' ),
 			true
 		);
 
@@ -271,11 +280,11 @@ class GeoBlock_Admin {
 				),
 			'i18n'             => array(
 				'saving'               => __( 'Saving...', 'windcodex-geoblock' ),
-				'saved'                => __( 'Settings saved!', 'windcodex-geoblock' ),
+				'saved'                => __( 'Settings saved. Your changes are live.', 'windcodex-geoblock' ),
 				'save_error'           => __( 'Could not save. Please try again.', 'windcodex-geoblock' ),
 				'redirect_url_required' => __( 'Please enter a redirect URL before enabling redirect.', 'windcodex-geoblock' ),
 				'resetting'            => __( 'Resetting...', 'windcodex-geoblock' ),
-				'reset_done'           => __( 'Settings reset to defaults!', 'windcodex-geoblock' ),
+				'reset_done'           => __( 'Settings reset. Default values are back.', 'windcodex-geoblock' ),
 				'reset_confirm'        => __( 'Reset all settings to their default values? This cannot be undone.', 'windcodex-geoblock' ),
 				'reset_error'          => __( 'Could not reset. Please try again.', 'windcodex-geoblock' ),
 				'select_countries'     => __( 'Search countries...', 'windcodex-geoblock' ),

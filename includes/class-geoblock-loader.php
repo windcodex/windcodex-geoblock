@@ -64,8 +64,7 @@ class GeoBlock_Loader {
 		$this->add_action( 'wp_ajax_geoblock_save_settings',  $admin, 'ajax_save_settings' );
 		$this->add_action( 'wp_ajax_geoblock_reset_settings', $admin, 'ajax_reset_settings' );
 		$this->add_filter( 'plugin_action_links_' . GEOBLOCK_PLUGIN_BASE, $admin, 'plugin_action_links' );
-		// Notices: Pro upsell + review request (both inline, below header).
-		$this->add_action( 'geoblock_before_settings',             $notices, 'render_pro_notice',    10 );
+		// Notices: review request (inline, below header).
 		$this->add_action( 'geoblock_before_settings',             $notices, 'render_review_notice', 20 );
 		$this->add_action( 'admin_enqueue_scripts',                $notices, 'localize_nonce' );
 		$this->add_action( 'wp_ajax_geoblock_dismiss_review',      $notices, 'ajax_dismiss' );

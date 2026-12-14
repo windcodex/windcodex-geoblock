@@ -38,26 +38,34 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 			</div>
 			<div class="gg-help-wrap">
 				<button type="button" class="gg-help-btn" id="gg-help-btn" aria-expanded="false" aria-haspopup="true" aria-controls="gg-help-dropdown">
-					<span class="dashicons dashicons-editor-help"></span>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg>
 					<?php esc_html_e( 'Help', 'windcodex-geoblock' ); ?>
 				</button>
 				<div class="gg-help-dropdown" id="gg-help-dropdown" hidden>
+					<div class="gg-help-head">
+						<strong><?php esc_html_e( 'Need a hand?', 'windcodex-geoblock' ); ?></strong>
+						<span><?php esc_html_e( 'GeoBlock help and links', 'windcodex-geoblock' ); ?></span>
+					</div>
 					<a href="https://docs.windcodex.com/docs/geoblock" target="_blank" rel="noopener" class="gg-help-item">
-						<span class="gg-help-item-icon dashicons dashicons-media-document"></span>
+						<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg>
 						<?php esc_html_e( 'Documentation', 'windcodex-geoblock' ); ?>
+						<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 					</a>
 					<a href="https://wordpress.org/support/plugin/windcodex-geoblock/" target="_blank" rel="noopener" class="gg-help-item">
-						<span class="gg-help-item-icon dashicons dashicons-sos"></span>
+						<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><path d="M15 15l3.35 3.35"/><path d="M9 15l-3.35 3.35"/><path d="M5.65 5.65l3.35 3.35"/><path d="M18.35 5.65l-3.35 3.35"/></svg>
 						<?php esc_html_e( 'Support Forum', 'windcodex-geoblock' ); ?>
+						<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 					</a>
 					<a href="https://wordpress.org/support/plugin/windcodex-geoblock/reviews/#new-post" target="_blank" rel="noopener" class="gg-help-item">
-						<span class="gg-help-item-icon dashicons dashicons-star-filled"></span>
+						<svg class="gg-help-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg>
 						<?php esc_html_e( 'Submit a Review', 'windcodex-geoblock' ); ?>
+						<svg class="gg-help-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>
 					</a>
-					<a href="https://windcodex.com/product/woocommerce-country-restriction-plugin/" target="_blank" rel="noopener" class="gg-help-item">
-						<span class="gg-help-item-icon dashicons dashicons-awards"></span>
-						<?php esc_html_e( 'Upgrade to Pro', 'windcodex-geoblock' ); ?>
-					</a>
+					<div class="gg-help-foot">
+						<a href="#gg-pro" data-goto-tab="pro" class="gg-help-item">
+							<?php esc_html_e( 'See PRO features', 'windcodex-geoblock' ); ?>
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -89,7 +97,7 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 	<!-- Geolocation warning -->
 	<?php if ( ! $gg_geo_active ) : ?>
 	<div class="gg-notice gg-notice-warn">
-		<span class="gg-notice-icon">&#9888;&#65039;</span>
+		<span class="gg-notice-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;color:#D97706" aria-hidden="true" focusable="false"><path d="M12 9v4"/><path d="M10.36 3.59L2.26 17.13a1.91 1.91 0 0 0 1.64 2.87h16.2a1.91 1.91 0 0 0 1.64-2.87L13.64 3.59a1.91 1.91 0 0 0-3.28 0z"/><path d="M12 16h.01"/></svg></span>
 		<div>
 			<strong><?php esc_html_e( 'WooCommerce Geolocation is not enabled.', 'windcodex-geoblock' ); ?></strong>
 			<ul>
@@ -111,17 +119,20 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 	<!-- Tab Navigation -->
 	<div class="gg-tabs-nav" role="tablist">
 		<button class="gg-tab-btn gg-tab-active" data-tab="general" data-breadcrumb="<?php esc_attr_e( 'General', 'windcodex-geoblock' ); ?>" role="tab" aria-selected="true">
-			<?php esc_html_e( 'General', 'windcodex-geoblock' ); ?>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.58 9 8 0 1.06-.47 2.08-1.32 2.83S17.69 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><circle cx="8" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10.5" r="1"/></svg><?php esc_html_e( 'General', 'windcodex-geoblock' ); ?>
 		</button>
 		<button class="gg-tab-btn" data-tab="advanced" data-breadcrumb="<?php esc_attr_e( 'Advanced', 'windcodex-geoblock' ); ?>" role="tab" aria-selected="false">
-			<?php esc_html_e( 'Advanced', 'windcodex-geoblock' ); ?>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37 1 .608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg><?php esc_html_e( 'Advanced', 'windcodex-geoblock' ); ?>
 		</button>
 		<button class="gg-tab-btn" data-tab="status" data-breadcrumb="<?php esc_attr_e( 'Status', 'windcodex-geoblock' ); ?>" role="tab" aria-selected="false">
-			<?php esc_html_e( 'Status', 'windcodex-geoblock' ); ?>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.57L12 20l-7.5-7.43A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.57z"/></svg><?php esc_html_e( 'Status', 'windcodex-geoblock' ); ?>
 			<?php if ( 'warn' === $gg_health_status ) : ?>
 				<span class="gg-tab-dot" aria-hidden="true"></span>
 				<span class="screen-reader-text"><?php esc_html_e( '(needs attention)', 'windcodex-geoblock' ); ?></span>
 			<?php endif; ?>
+		</button>
+		<button class="gg-tab-btn" data-tab="pro" data-breadcrumb="<?php esc_attr_e( 'PRO Features', 'windcodex-geoblock' ); ?>" role="tab" aria-selected="false">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M12 15l3.4 5.89l1.6-3.23l3.6.23l-3.4-5.89"/><path d="M6.8 11.89l-3.4 5.89l3.6-.23l1.6 3.23l3.4-5.89"/></svg><?php esc_html_e( 'PRO Features', 'windcodex-geoblock' ); ?>
 		</button>
 	</div>
 
@@ -131,6 +142,28 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 
 		<!-- ---- TAB: General ---- -->
 		<div class="gg-tab-panel gg-tab-panel-active" data-panel="general">
+			<?php
+			if ( 'hide' === $gg_mode ) {
+				$gg_bar_lead = __( 'Restricted products are hidden completely.', 'windcodex-geoblock' );
+				$gg_bar_text = esc_html__( 'Opening their direct link shows a 404 page.', 'windcodex-geoblock' );
+			} elseif ( 'catalog_only' === $gg_mode ) {
+				$gg_bar_lead = __( 'Restricted products are hidden from the shop and search.', 'windcodex-geoblock' );
+				$gg_bar_text = ( 'yes' === $gg_catalog_purchasable )
+					? esc_html__( 'The direct link still works and the product can be bought.', 'windcodex-geoblock' )
+					: esc_html__( 'The direct link still opens, but the product cannot be bought.', 'windcodex-geoblock' );
+			} else {
+				$gg_bar_lead = __( 'Restricted products stay visible.', 'windcodex-geoblock' );
+				$gg_bar_text = esc_html__( 'Your restriction message replaces the price and Add to Cart button.', 'windcodex-geoblock' );
+			}
+			?>
+			<div class="gg-info-bar">
+				<span class="dashicons dashicons-info-outline"></span>
+				<div>
+					<strong><?php echo esc_html( $gg_bar_lead ); ?></strong>
+					<?php echo wp_kses( $gg_bar_text, array( 'b' => array() ) ); ?>
+				</div>
+			</div>
+
 			<div class="gg-card" data-section="common-settings">
 				<div class="gg-card-header">
 					<div>
@@ -340,6 +373,37 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 
 		<!-- ---- TAB: Advanced ---- -->
 		<div class="gg-tab-panel" data-panel="advanced">
+			<?php
+			$gg_bar_on = array();
+			if ( 'yes' === $gg_force_geo ) {
+				$gg_bar_on[] = __( 'Force geolocation', 'windcodex-geoblock' );
+			}
+			if ( 'yes' === $gg_bypass_admins ) {
+				$gg_bar_on[] = __( 'Admin bypass', 'windcodex-geoblock' );
+			}
+			if ( 'yes' === $gg_exempt_bots ) {
+				$gg_bar_on[] = __( 'Search bot exemption', 'windcodex-geoblock' );
+			}
+			if ( 'yes' === $gg_debug ) {
+				$gg_bar_on[] = __( 'Debug mode', 'windcodex-geoblock' );
+			}
+			if ( $gg_bar_on ) {
+				/* translators: %d: number of options switched on */
+				$gg_bar_lead = sprintf( _n( '%d advanced option is on.', '%d advanced options are on.', count( $gg_bar_on ), 'windcodex-geoblock' ), count( $gg_bar_on ) );
+				$gg_bar_text = '<b>' . esc_html( wp_sprintf( '%l', $gg_bar_on ) ) . '</b>.';
+			} else {
+				$gg_bar_lead = __( 'No advanced options are on.', 'windcodex-geoblock' );
+				$gg_bar_text = esc_html__( 'GeoBlock uses its default detection and restriction rules.', 'windcodex-geoblock' );
+			}
+			?>
+			<div class="gg-info-bar">
+				<span class="dashicons dashicons-info-outline"></span>
+				<div>
+					<strong><?php echo esc_html( $gg_bar_lead ); ?></strong>
+					<?php echo wp_kses( $gg_bar_text, array( 'b' => array() ) ); ?>
+				</div>
+			</div>
+
 			<div class="gg-card">
 				<div class="gg-card-header">
 					<div>
@@ -462,6 +526,32 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 
 		<!-- ---- TAB: Status ---- -->
 		<div class="gg-tab-panel" data-panel="status">
+			<?php
+			$gg_bar_warn = 0;
+			foreach ( (array) $gg_health_checks as $gg_bar_check ) {
+				if ( is_array( $gg_bar_check ) && 'warn' === ( $gg_bar_check['status'] ?? '' ) ) {
+					++$gg_bar_warn;
+				}
+			}
+			$gg_bar_total = count( (array) $gg_health_checks );
+			if ( $gg_bar_warn ) {
+				/* translators: %d: number of checks that need attention */
+				$gg_bar_lead = sprintf( _n( '%d setup check needs a fix.', '%d setup checks need a fix.', $gg_bar_warn, 'windcodex-geoblock' ), $gg_bar_warn );
+				$gg_bar_text = esc_html__( 'See the checks below for details.', 'windcodex-geoblock' );
+			} else {
+				$gg_bar_lead = __( 'No setup problems found.', 'windcodex-geoblock' );
+				/* translators: %s: number of checks */
+				$gg_bar_text = sprintf( esc_html__( '%s checks ran and none needs a fix.', 'windcodex-geoblock' ), '<b>' . esc_html( (string) $gg_bar_total ) . '</b>' );
+			}
+			?>
+			<div class="gg-info-bar">
+				<span class="dashicons dashicons-info-outline"></span>
+				<div>
+					<strong><?php echo esc_html( $gg_bar_lead ); ?></strong>
+					<?php echo wp_kses( $gg_bar_text, array( 'b' => array() ) ); ?>
+				</div>
+			</div>
+
 			<div class="gg-card">
 				<div class="gg-card-header">
 					<div>
@@ -549,10 +639,14 @@ $gg_geo_active = in_array( $gg_wc_geo, array( 'geolocation', 'geolocation_ajax' 
 					<span class="gg-btn-label"><?php esc_html_e( 'Reset to Defaults', 'windcodex-geoblock' ); ?></span>
 				</button>
 			</div>
-			<div class="gg-toast" id="gg-toast" role="status" aria-live="polite"></div>
+			<div class="gg-toast" id="gg-toast" role="status" aria-live="polite" data-close="<?php esc_attr_e( 'Close', 'windcodex-geoblock' ); ?>"></div>
 		</div>
 
 	</form>
+
+	<div class="gg-tab-panel" data-panel="pro">
+		<?php require __DIR__ . '/tab-pro.php'; ?>
+	</div>
 
 </div><!-- .gg-wrap -->
 
