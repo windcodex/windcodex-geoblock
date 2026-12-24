@@ -647,3 +647,38 @@
 		init();
 	}
 }() );
+
+/* Copy button for the first-order offer code on the PRO tab. */
+( function () {
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest ? event.target.closest( '[data-gg-offer-copy]' ) : null;
+		if ( ! button ) {
+			return;
+		}
+		var field = document.querySelector( button.getAttribute( 'data-gg-offer-copy' ) );
+		if ( ! field ) {
+			return;
+		}
+		var original = button.textContent;
+		function done() {
+			button.textContent = button.getAttribute( 'data-gg-offer-copied' ) || 'Copied';
+			window.setTimeout( function () {
+				button.textContent = original;
+			}, 1600 );
+		}
+		function fallback() {
+			field.select();
+			try {
+				document.execCommand( 'copy' );
+				done();
+			} catch ( err ) {
+				/* The code is selected, so the user can copy it by hand. */
+			}
+		}
+		if ( navigator.clipboard && window.isSecureContext ) {
+			navigator.clipboard.writeText( field.value ).then( done, fallback );
+		} else {
+			fallback();
+		}
+	} );
+}() );

@@ -1,16 +1,16 @@
 === WindCodex GeoBlock – WooCommerce Country Restriction & Geo Blocking ===
 Contributors: windcodex
 Tags: woocommerce, country restriction, geo blocking, woocommerce country restrictions, restrict products by country
-Requires at least: 6.9
+Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries. Uses WooCommerce geolocation. No paid API.
+Hide or block WooCommerce products by country, or sell only to chosen countries. Uses built-in WooCommerce geolocation, no paid API. Free.
 
 == Description ==
 
@@ -70,7 +70,7 @@ Product stays visible in the catalog. On the product page, the Add to Cart butto
 * **Setup health check** – A Status tab that checks geolocation, country data source, page caching and your detected country.
 * **Shortcode support** – `[geoblock_product_message]` renders the restriction message in any page builder, custom template, Elementor, or Divi.
 * **HPOS compatible** – Fully supports WooCommerce High-Performance Order Storage.
-* **Translation ready** – Complete `.pot` file included. Compatible with Loco Translate and WPML String Translation.
+* **Translation ready** – Includes Spanish, French, German, Italian, Dutch and Brazilian Portuguese, plus a `.pot` file. Compatible with Loco Translate and WPML String Translation.
 
 = Works With =
 
@@ -121,7 +121,7 @@ Pages that use these shortcodes are marked as not cacheable (`DONOTCACHEPAGE`) s
 
 = Requirements =
 
-* WordPress 6.9 or higher
+* WordPress 6.0 or higher
 * WooCommerce 7.0 or higher
 * PHP 7.4 or higher
 * WooCommerce Geolocation must be enabled: **WooCommerce Settings > General > Default customer location > Geolocate**
@@ -148,6 +148,7 @@ The free plugin is fully working. GeoBlock Pro adds bulk category rules, payment
 
 = More Plugins by WindCodex =
 
+* **[AI Agent Control](https://wordpress.org/plugins/windcodex-ai-agent-control/)** – Control what Claude, ChatGPT and other AI apps can do on your site: per-tool permissions, activity log and a kill switch.
 * **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
 * **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
 * **[SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)** – Switch to any user or log in as a customer in one click, with no passwords.
@@ -273,8 +274,14 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 1. **Settings Page - General Tab** – Choose restriction mode (Hide, Catalog Only, or Message), configure redirect URL, and write your custom restriction message.
 2. **Settings Page - Advanced Tab** – Force Geolocation and Debug Mode toggles.
 3. **Product Meta Box** – Per-product Include/Exclude country rule with searchable country selector and live rule summary preview.
+4. **Storefront** – The restriction message a visitor from a blocked country sees on the product page.
 
 == Changelog ==
+
+= 1.2.2 =
+* New: a first-order offer box (20% off with code WELCOME20) at the top of the PRO tab.
+* New: Spanish, French, German, Italian, Dutch and Brazilian Portuguese translations.
+* Changed: Lowered the minimum requirement to WordPress 6.0 so more sites can install it.
 
 = 1.2.1 =
 * Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
@@ -334,6 +341,9 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 * Translation-ready with complete `.pot` file included.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Adds six translations, lowers the minimum WordPress version to 6.0 and adds an offer on the PRO tab. No database changes – safe to update.
 
 = 1.2.1 =
 Refreshed settings screen and tested with the latest WordPress and WooCommerce. No database changes – safe to update.

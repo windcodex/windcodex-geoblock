@@ -1,0 +1,1223 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WindCodex GeoBlock 1.2.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-geoblock\n"
+"POT-Creation-Date: 2026-12-24T04:50:18+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: windcodex-geoblock\n"
+"PO-Revision-Date: 2026-12-24T04:50:18+00:00\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language-Team: Dutch\n"
+
+#: admin/class-geoblock-admin.php:41
+msgid "GeoBlock Settings"
+msgstr "GeoBlock-instellingen"
+
+#: admin/class-geoblock-admin.php:42
+#: admin/views/settings-page.php:34
+msgid "GeoBlock"
+msgstr "GeoBlock"
+
+#: admin/class-geoblock-admin.php:98
+msgid "You do not have permission to access this page."
+msgstr "Je hebt geen toestemming om deze pagina te bekijken."
+
+#: admin/class-geoblock-admin.php:110
+#: admin/class-geoblock-admin.php:136
+#: admin/class-geoblock-notices.php:88
+msgid "You don't have access. Ask a site administrator."
+msgstr "Je hebt geen toegang. Vraag het een beheerder van de site."
+
+#: admin/class-geoblock-admin.php:120
+#: admin/class-geoblock-admin.php:285
+msgid "Please enter a redirect URL before enabling redirect."
+msgstr "Vul eerst een doorverwijzings-URL in voordat je doorverwijzen inschakelt."
+
+#: admin/class-geoblock-admin.php:125
+#: admin/class-geoblock-admin.php:283
+msgid "Settings saved. Your changes are live."
+msgstr "Instellingen opgeslagen. Je wijzigingen zijn actief."
+
+#: admin/class-geoblock-admin.php:140
+#: admin/views/settings-page.php:13
+#: includes/class-geoblock-frontend.php:210
+#: includes/class-geoblock-restrictions.php:150
+#: windcodex-geoblock.php:189
+msgid "Sorry, this product is not available in your country."
+msgstr "Sorry, dit product is niet beschikbaar in jouw land."
+
+#: admin/class-geoblock-admin.php:145
+#: admin/class-geoblock-admin.php:287
+msgid "Settings reset. Default values are back."
+msgstr "Instellingen hersteld. De standaardwaarden zijn terug."
+
+#: admin/class-geoblock-admin.php:155
+msgid "GeoBlock - Country Restrictions"
+msgstr "GeoBlock - Landbeperkingen"
+
+#: admin/class-geoblock-admin.php:282
+msgid "Saving..."
+msgstr "Opslaan..."
+
+#: admin/class-geoblock-admin.php:284
+msgid "Could not save. Please try again."
+msgstr "Opslaan is niet gelukt. Probeer het opnieuw."
+
+#: admin/class-geoblock-admin.php:286
+msgid "Resetting..."
+msgstr "Herstellen..."
+
+#: admin/class-geoblock-admin.php:288
+msgid "Reset all settings to their default values? This cannot be undone."
+msgstr "Alle instellingen terugzetten naar de standaardwaarden? Dit kan niet ongedaan worden gemaakt."
+
+#: admin/class-geoblock-admin.php:289
+msgid "Could not reset. Please try again."
+msgstr "Herstellen is niet gelukt. Probeer het opnieuw."
+
+#: admin/class-geoblock-admin.php:290
+msgid "Search countries..."
+msgstr "Landen zoeken..."
+
+#: admin/class-geoblock-admin.php:291
+msgid "No countries found."
+msgstr "Geen landen gevonden."
+
+#: admin/class-geoblock-admin.php:292
+msgid "No restrictions - product available to all countries."
+msgstr "Geen beperkingen: product is in alle landen beschikbaar."
+
+#. translators: %s: country names
+#: admin/class-geoblock-admin.php:294
+#: admin/views/product-meta-box.php:123
+#, php-format
+msgid "Customers from %s cannot purchase this product."
+msgstr "Klanten uit de volgende landen kunnen dit product niet kopen: %s."
+
+#. translators: %s: country names
+#: admin/class-geoblock-admin.php:296
+#: admin/views/product-meta-box.php:117
+#, php-format
+msgid "Only customers from %s can purchase this product."
+msgstr "Alleen klanten uit de volgende landen kunnen dit product kopen: %s."
+
+#: admin/class-geoblock-admin.php:316
+msgid "GeoBlock - Country Restriction"
+msgstr "GeoBlock - Landbeperking"
+
+#: admin/class-geoblock-admin.php:318
+msgid "Geo Restriction"
+msgstr "Landbeperking"
+
+#. translators: %d: number of countries
+#: admin/class-geoblock-admin.php:374
+#, php-format
+msgid "Only %d country"
+msgid_plural "Only %d countries"
+msgstr[0] "Alleen %d land"
+msgstr[1] "Alleen %d landen"
+
+#. translators: %d: number of countries
+#: admin/class-geoblock-admin.php:382
+#, php-format
+msgid "Blocks %d country"
+msgid_plural "Blocks %d countries"
+msgstr[0] "Blokkeert %d land"
+msgstr[1] "Blokkeert %d landen"
+
+#: admin/class-geoblock-admin.php:402
+msgid "Settings"
+msgstr "Instellingen"
+
+#: admin/class-geoblock-admin.php:405
+msgid "Docs"
+msgstr "Documentatie"
+
+#: admin/class-geoblock-notices.php:57
+msgid "Enjoying GeoBlock?"
+msgstr "Ben je blij met GeoBlock?"
+
+#: admin/class-geoblock-notices.php:60
+msgid "You've been using GeoBlock for 7 days — we hope it's saving you from failed deliveries and unwanted orders."
+msgstr "Je gebruikt GeoBlock nu 7 dagen. We hopen dat het je mislukte leveringen en ongewenste bestellingen bespaart."
+
+#: admin/class-geoblock-notices.php:62
+msgid "If it's been helpful, a quick review on WordPress.org takes less than 2 minutes and helps thousands of other store owners find the plugin."
+msgstr "Als het je heeft geholpen: een korte beoordeling op WordPress.org kost minder dan 2 minuten en helpt duizenden winkeliers de plugin te vinden."
+
+#: admin/class-geoblock-notices.php:69
+msgid "Leave a Review"
+msgstr "Beoordeling achterlaten"
+
+#: admin/class-geoblock-notices.php:72
+msgid "I already did"
+msgstr "Heb ik al gedaan"
+
+#: admin/class-geoblock-notices.php:75
+msgid "Maybe Later"
+msgstr "Misschien later"
+
+#: admin/views/product-meta-box.php:43
+msgid "Define which countries can or cannot purchase this product. Leave empty for no restrictions."
+msgstr "Bepaal welke landen dit product wel of niet kunnen kopen. Laat leeg voor geen beperkingen."
+
+#: admin/views/product-meta-box.php:50
+msgid "Rule Type"
+msgstr "Regeltype"
+
+#: admin/views/product-meta-box.php:59
+msgid "Exclude"
+msgstr "Uitsluiten"
+
+#: admin/views/product-meta-box.php:60
+msgid "Restrict these countries"
+msgstr "Deze landen beperken"
+
+#: admin/views/product-meta-box.php:69
+msgid "Include"
+msgstr "Opnemen"
+
+#: admin/views/product-meta-box.php:70
+msgid "Allow ONLY these countries"
+msgstr "ALLEEN deze landen toestaan"
+
+#: admin/views/product-meta-box.php:78
+msgid "Countries"
+msgstr "Landen"
+
+#: admin/views/product-meta-box.php:94
+msgid "Region presets"
+msgstr "Regiovoorinstellingen"
+
+#: admin/views/product-meta-box.php:95
+msgid "Quick add:"
+msgstr "Snel toevoegen:"
+
+#: admin/views/product-meta-box.php:102
+msgid "Clear all"
+msgstr "Alles wissen"
+
+#: admin/views/product-meta-box.php:106
+msgid "Search by name or 2-letter code. Leave empty to remove all restrictions from this product."
+msgstr "Zoek op naam of code van 2 letters. Laat leeg om alle beperkingen van dit product te verwijderen."
+
+#: admin/views/product-meta-box.php:133
+msgid "No restrictions set - this product is available to customers in all countries."
+msgstr "Geen beperkingen: dit product is beschikbaar voor klanten in alle landen."
+
+#: admin/views/settings-page.php:37
+#: admin/views/settings-page.php:121
+#: admin/views/settings-page.php:122
+msgid "General"
+msgstr "Algemeen"
+
+#: admin/views/settings-page.php:42
+msgid "Help"
+msgstr "Help"
+
+#: admin/views/settings-page.php:46
+msgid "Need a hand?"
+msgstr "Hulp nodig?"
+
+#: admin/views/settings-page.php:47
+msgid "GeoBlock help and links"
+msgstr "GeoBlock-hulp en links"
+
+#: admin/views/settings-page.php:51
+msgid "Documentation"
+msgstr "Documentatie"
+
+#: admin/views/settings-page.php:56
+msgid "Support Forum"
+msgstr "Supportforum"
+
+#: admin/views/settings-page.php:61
+msgid "Submit a Review"
+msgstr "Beoordeling plaatsen"
+
+#: admin/views/settings-page.php:66
+msgid "See PRO features"
+msgstr "Bekijk PRO-functies"
+
+#: admin/views/settings-page.php:102
+msgid "WooCommerce Geolocation is not enabled."
+msgstr "WooCommerce-geolocatie is niet ingeschakeld."
+
+#: admin/views/settings-page.php:104
+msgid "Logged-in customers with a saved shipping or billing address will still be detected correctly."
+msgstr "Ingelogde klanten met een opgeslagen verzend- of factuuradres worden nog steeds juist herkend."
+
+#: admin/views/settings-page.php:105
+msgid "Guest visitors and logged-in customers without a saved address rely on IP-based detection via the MaxMind GeoLite2 database."
+msgstr "Gasten en ingelogde klanten zonder opgeslagen adres worden via IP herkend met de MaxMind GeoLite2-database."
+
+#: admin/views/settings-page.php:106
+msgid "WooCommerce only downloads the MaxMind database when geolocation is enabled. Without it, guests fall back to the store base country and restrictions will not apply to them."
+msgstr "WooCommerce downloadt de MaxMind-database alleen als geolocatie is ingeschakeld. Zonder database krijgen gasten het basisland van de winkel en gelden de beperkingen niet voor hen."
+
+#. translators: %s: WooCommerce General Settings URL
+#: admin/views/settings-page.php:111
+#, php-format
+msgid "Fix this in <a href=\"%s\">WooCommerce &rarr; Settings &rarr; General</a> by setting \"Default customer location\" to \"Geolocate\"."
+msgstr "Los dit op via <a href=\"%s\">WooCommerce &rarr; Instellingen &rarr; Algemeen</a> door \"Standaard klantlocatie\" op \"Geolocatie\" te zetten."
+
+#: admin/views/settings-page.php:124
+#: admin/views/settings-page.php:125
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: admin/views/settings-page.php:127
+#: admin/views/settings-page.php:128
+msgid "Status"
+msgstr "Status"
+
+#: admin/views/settings-page.php:131
+msgid "(needs attention)"
+msgstr "(aandacht nodig)"
+
+#: admin/views/settings-page.php:134
+#: admin/views/settings-page.php:135
+msgid "PRO Features"
+msgstr "PRO-functies"
+
+#: admin/views/settings-page.php:147
+msgid "Restricted products are hidden completely."
+msgstr "Beperkte producten zijn volledig verborgen."
+
+#: admin/views/settings-page.php:148
+msgid "Opening their direct link shows a 404 page."
+msgstr "Wie de directe link opent, krijgt een 404-pagina."
+
+#: admin/views/settings-page.php:150
+msgid "Restricted products are hidden from the shop and search."
+msgstr "Beperkte producten zijn verborgen in de winkel en zoekresultaten."
+
+#: admin/views/settings-page.php:152
+msgid "The direct link still works and the product can be bought."
+msgstr "De directe link werkt nog en het product kan worden gekocht."
+
+#: admin/views/settings-page.php:153
+msgid "The direct link still opens, but the product cannot be bought."
+msgstr "De directe link opent nog, maar het product kan niet worden gekocht."
+
+#: admin/views/settings-page.php:155
+msgid "Restricted products stay visible."
+msgstr "Beperkte producten blijven zichtbaar."
+
+#: admin/views/settings-page.php:156
+msgid "Your restriction message replaces the price and Add to Cart button."
+msgstr "Je beperkingsmelding vervangt de prijs en de knop Toevoegen aan winkelwagen."
+
+#: admin/views/settings-page.php:170
+msgid "Restriction Settings"
+msgstr "Beperkingsinstellingen"
+
+#: admin/views/settings-page.php:171
+msgid "How restricted products behave across your store."
+msgstr "Hoe beperkte producten zich in je winkel gedragen."
+
+#: admin/views/settings-page.php:176
+msgid "Toggle Restriction Settings section"
+msgstr "Sectie Beperkingsinstellingen in- of uitklappen"
+
+#: admin/views/settings-page.php:185
+msgid "Restriction Mode"
+msgstr "Beperkingsmodus"
+
+#: admin/views/settings-page.php:186
+msgid "Choose how restricted products behave on your store"
+msgstr "Kies hoe beperkte producten zich in je winkel gedragen"
+
+#: admin/views/settings-page.php:196
+msgid "Hide completely"
+msgstr "Volledig verbergen"
+
+#: admin/views/settings-page.php:197
+msgid "Remove from shop, search, and category pages entirely. Direct product URL returns 404."
+msgstr "Verwijderen uit winkel, zoekresultaten en categoriepagina's. De directe product-URL geeft een 404."
+
+#: admin/views/settings-page.php:217
+msgid "Redirect restricted visitors instead of showing 404"
+msgstr "Beperkte bezoekers doorverwijzen in plaats van een 404 tonen"
+
+#: admin/views/settings-page.php:218
+msgid "Send restricted visitors to a custom URL when they access a product page directly."
+msgstr "Stuur beperkte bezoekers naar een eigen URL wanneer ze een productpagina rechtstreeks openen."
+
+#: admin/views/settings-page.php:237
+msgid "Hide from catalog, allow direct URL"
+msgstr "Verbergen uit catalogus, directe URL toestaan"
+
+#: admin/views/settings-page.php:238
+msgid "Hidden from shop and search pages, but the product URL still loads. Useful for wholesale or private distribution."
+msgstr "Verborgen in winkel en zoekresultaten, maar de product-URL laadt nog. Handig voor groothandel of besloten verkoop."
+
+#: admin/views/settings-page.php:258
+msgid "Allow purchase via direct URL"
+msgstr "Kopen via directe URL toestaan"
+
+#: admin/views/settings-page.php:259
+msgid "When enabled, restricted visitors who reach the product directly can still purchase it. By default, purchase is blocked."
+msgstr "Indien ingeschakeld kunnen beperkte bezoekers die rechtstreeks bij het product komen het toch kopen. Standaard is kopen geblokkeerd."
+
+#: admin/views/settings-page.php:270
+msgid "Show restriction message"
+msgstr "Beperkingsmelding tonen"
+
+#: admin/views/settings-page.php:271
+msgid "Visible in shop and search. On the product page, price and Add to Cart are replaced with your custom message."
+msgstr "Zichtbaar in winkel en zoekresultaten. Op de productpagina worden prijs en Toevoegen aan winkelwagen vervangen door je melding."
+
+#: admin/views/settings-page.php:282
+msgid "Restriction Message"
+msgstr "Beperkingsmelding"
+
+#: admin/views/settings-page.php:283
+msgid "Shown to customers in restricted countries"
+msgstr "Wordt getoond aan klanten in beperkte landen"
+
+#: admin/views/settings-page.php:292
+msgid "Shown on the product page when restricted. HTML is allowed. Placeholders: {country_name}, {country} (code) and {country_flag}."
+msgstr "Wordt op de productpagina getoond bij een beperking. HTML is toegestaan. Plaatshouders: {country_name}, {country} (code) en {country_flag}."
+
+#: admin/views/settings-page.php:300
+msgid "Message Position"
+msgstr "Positie van de melding"
+
+#: admin/views/settings-page.php:301
+msgid "Where to display the restriction message on the product page"
+msgstr "Waar de beperkingsmelding op de productpagina staat"
+
+#: admin/views/settings-page.php:317
+msgid "Before Title"
+msgstr "Voor de titel"
+
+#: admin/views/settings-page.php:318
+msgid "Above the product name"
+msgstr "Boven de productnaam"
+
+#: admin/views/settings-page.php:322
+msgid "After Title"
+msgstr "Na de titel"
+
+#: admin/views/settings-page.php:323
+msgid "Below title and star rating"
+msgstr "Onder titel en sterbeoordeling"
+
+#: admin/views/settings-page.php:327
+msgid "After Description"
+msgstr "Na de beschrijving"
+
+#: admin/views/settings-page.php:328
+msgid "Below the short description"
+msgstr "Onder de korte beschrijving"
+
+#: admin/views/settings-page.php:332
+msgid "Before Product Meta"
+msgstr "Voor de productmetagegevens"
+
+#: admin/views/settings-page.php:333
+msgid "Before SKU and category info"
+msgstr "Voor artikelnummer en categorie"
+
+#: admin/views/settings-page.php:337
+msgid "Shortcode Only"
+msgstr "Alleen shortcode"
+
+#: admin/views/settings-page.php:338
+msgid "No automatic message. Use [geoblock_product_message]"
+msgstr "Geen automatische melding. Gebruik [geoblock_product_message]"
+
+#: admin/views/settings-page.php:366
+msgid "Building product pages with a page builder or a block theme? Choose Shortcode Only and place [geoblock_product_message] where the message should appear, so it is never shown twice."
+msgstr "Bouw je productpagina's met een pagebuilder of blokthema? Kies Alleen shortcode en plaats [geoblock_product_message] waar de melding moet staan, zodat die nooit twee keer verschijnt."
+
+#: admin/views/settings-page.php:379
+msgid "Force geolocation"
+msgstr "Geolocatie afdwingen"
+
+#: admin/views/settings-page.php:382
+msgid "Admin bypass"
+msgstr "Uitzondering voor beheerders"
+
+#: admin/views/settings-page.php:385
+msgid "Search bot exemption"
+msgstr "Uitzondering voor zoekbots"
+
+#: admin/views/settings-page.php:388
+msgid "Debug mode"
+msgstr "Debugmodus"
+
+#. translators: %d: number of options switched on
+#: admin/views/settings-page.php:392
+#, php-format
+msgid "%d advanced option is on."
+msgid_plural "%d advanced options are on."
+msgstr[0] "%d geavanceerde optie staat aan."
+msgstr[1] "%d geavanceerde opties staan aan."
+
+#. translators: %d: number of options switched on
+#: admin/views/settings-page.php:395
+msgid "No advanced options are on."
+msgstr "Er staan geen geavanceerde opties aan."
+
+#: admin/views/settings-page.php:396
+msgid "GeoBlock uses its default detection and restriction rules."
+msgstr "GeoBlock gebruikt de standaardregels voor herkenning en beperking."
+
+#: admin/views/settings-page.php:410
+msgid "Advanced Settings"
+msgstr "Geavanceerde instellingen"
+
+#: admin/views/settings-page.php:411
+msgid "Developer and debugging options."
+msgstr "Opties voor ontwikkelaars en foutopsporing."
+
+#: admin/views/settings-page.php:418
+msgid "Force Geolocation"
+msgstr "Geolocatie afdwingen"
+
+#: admin/views/settings-page.php:419
+msgid "Always use IP detection, ignore shipping address"
+msgstr "Altijd IP-herkenning gebruiken, verzendadres negeren"
+
+#: admin/views/settings-page.php:435
+msgid "Always use IP-based geolocation"
+msgstr "Altijd geolocatie op basis van IP gebruiken"
+
+#: admin/views/settings-page.php:436
+msgid "By default GeoBlock uses a logged-in customer saved shipping address for maximum accuracy. Enable this to always use IP detection instead -useful when shipping addresses may not reflect the customer physical location."
+msgstr "Standaard gebruikt GeoBlock het opgeslagen verzendadres van een ingelogde klant voor maximale nauwkeurigheid. Schakel dit in om altijd IP-herkenning te gebruiken; handig als verzendadressen niet de echte locatie van de klant weergeven."
+
+#: admin/views/settings-page.php:445
+msgid "Admin Bypass"
+msgstr "Uitzondering voor beheerders"
+
+#: admin/views/settings-page.php:446
+msgid "Never restrict shop managers"
+msgstr "Winkelbeheerders nooit beperken"
+
+#: admin/views/settings-page.php:462
+msgid "Let administrators and shop managers see everything"
+msgstr "Beheerders en winkelbeheerders alles laten zien"
+
+#: admin/views/settings-page.php:463
+msgid "Logged-in users who can manage WooCommerce are never restricted, so you can edit and check any product. Use the debug toolbar \"Test as\" picker to preview a country - bypass is paused while you test."
+msgstr "Ingelogde gebruikers die WooCommerce mogen beheren worden nooit beperkt, zodat je elk product kunt bewerken en controleren. Gebruik de keuze \"Testen als\" in de debugbalk om een land te bekijken; de uitzondering is tijdens het testen gepauzeerd."
+
+#: admin/views/settings-page.php:472
+msgid "Search Bots"
+msgstr "Zoekbots"
+
+#: admin/views/settings-page.php:473
+msgid "Keep restricted products indexable"
+msgstr "Beperkte producten indexeerbaar houden"
+
+#: admin/views/settings-page.php:489
+msgid "Never restrict search engine and link-preview bots"
+msgstr "Zoekmachine- en linkvoorbeeldbots nooit beperken"
+
+#: admin/views/settings-page.php:490
+msgid "Googlebot, Bingbot and social link-preview crawlers always see the product, so Hide mode cannot drop it from search results or break shared-link previews. Detected by user agent, so treat it as an SEO helper, not a security control."
+msgstr "Googlebot, Bingbot en de linkvoorbeeldcrawlers van sociale media zien het product altijd, zodat de verbergmodus het niet uit de zoekresultaten haalt of linkvoorbeelden breekt. Herkenning gebeurt via de user agent; zie het als SEO-hulp, niet als beveiliging."
+
+#: admin/views/settings-page.php:499
+msgid "Debug Mode"
+msgstr "Debugmodus"
+
+#: admin/views/settings-page.php:500
+msgid "Admin-only toolbar in site footer"
+msgstr "Balk alleen voor beheerders in de sitefooter"
+
+#: admin/views/settings-page.php:516
+msgid "Enable debug toolbar"
+msgstr "Debugbalk inschakelen"
+
+#: admin/views/settings-page.php:517
+msgid "Shows a bar at the bottom of every frontend page with the detected country and IP address, plus a \"Test as\" picker to preview your store as a visitor from any country. Visible only to shop managers and administrators."
+msgstr "Toont onderaan elke pagina van de site een balk met het herkende land en IP-adres, plus een keuze \"Testen als\" om je winkel te bekijken als bezoeker uit elk land. Alleen zichtbaar voor winkelbeheerders en beheerders."
+
+#. translators: %d: number of checks that need attention
+#: admin/views/settings-page.php:539
+#, php-format
+msgid "%d setup check needs a fix."
+msgid_plural "%d setup checks need a fix."
+msgstr[0] "%d configuratiecontrole moet worden opgelost."
+msgstr[1] "%d configuratiecontroles moeten worden opgelost."
+
+#. translators: %d: number of checks that need attention
+#: admin/views/settings-page.php:540
+msgid "See the checks below for details."
+msgstr "Zie de controles hieronder voor details."
+
+#. translators: %d: number of checks that need attention
+#: admin/views/settings-page.php:542
+msgid "No setup problems found."
+msgstr "Geen configuratieproblemen gevonden."
+
+#. translators: %s: number of checks
+#: admin/views/settings-page.php:544
+#, php-format
+msgid "%s checks ran and none needs a fix."
+msgstr "%s controles uitgevoerd en geen ervan hoeft te worden opgelost."
+
+#: admin/views/settings-page.php:558
+msgid "Setup Health"
+msgstr "Status van de configuratie"
+
+#: admin/views/settings-page.php:559
+msgid "Checks that country detection is set up correctly on this site."
+msgstr "Controleert of de landherkenning op deze site goed is ingesteld."
+
+#: admin/views/settings-page.php:566
+msgid "OK"
+msgstr "OK"
+
+#: admin/views/settings-page.php:567
+msgid "Needs attention"
+msgstr "Aandacht nodig"
+
+#: admin/views/settings-page.php:568
+msgid "Info"
+msgstr "Info"
+
+#: admin/views/settings-page.php:586
+msgid "Country Shortcodes"
+msgstr "Landshortcodes"
+
+#: admin/views/settings-page.php:587
+msgid "Show or hide any content by visitor country - on pages, posts or page builders."
+msgstr "Toon of verberg inhoud op basis van het land van de bezoeker, op pagina's, in berichten of pagebuilders."
+
+#: admin/views/settings-page.php:594
+msgid "Visible only to visitors from the listed countries."
+msgstr "Alleen zichtbaar voor bezoekers uit de opgegeven landen."
+
+#: admin/views/settings-page.php:601
+msgid "Visible to everyone except the listed countries."
+msgstr "Zichtbaar voor iedereen behalve de opgegeven landen."
+
+#: admin/views/settings-page.php:608
+msgid "Prints the visitor country. Formats: name (default), code, flag, flag_name."
+msgstr "Toont het land van de bezoeker. Formaten: name (standaard), code, flag, flag_name."
+
+#: admin/views/settings-page.php:612
+msgid "Region names"
+msgstr "Regionamen"
+
+#. translators: %s: list of region tokens
+#: admin/views/settings-page.php:620
+#, php-format
+msgid "Use country codes or these region names in the countries attribute: %s."
+msgstr "Gebruik landcodes of deze regionamen in het attribuut countries: %s."
+
+#: admin/views/settings-page.php:626
+msgid "Pages that use these shortcodes are marked as not cacheable so one country never sees another country's version."
+msgstr "Pagina's met deze shortcodes worden niet gecachet, zodat een land nooit de versie van een ander ziet."
+
+#: admin/views/settings-page.php:636
+msgid "Save Settings"
+msgstr "Instellingen opslaan"
+
+#: admin/views/settings-page.php:639
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"
+
+#: admin/views/settings-page.php:642
+msgid "Close"
+msgstr "Sluiten"
+
+#: admin/views/tab-pro.php:11
+msgid "Get GeoBlock PRO"
+msgstr "GeoBlock PRO aanschaffen"
+
+#: admin/views/tab-pro.php:15
+msgid "A whole category cannot ship to a country"
+msgstr "Een hele categorie mag niet naar een land worden verzonden"
+
+#: admin/views/tab-pro.php:15
+msgid "Edit each product"
+msgstr "Elk product bewerken"
+
+#: admin/views/tab-pro.php:15
+msgid "One category rule, new products included"
+msgstr "Eén categorieregel, nieuwe producten inbegrepen"
+
+#: admin/views/tab-pro.php:16
+msgid "One US state bans a product"
+msgstr "Eén Amerikaanse staat verbiedt een product"
+
+#: admin/views/tab-pro.php:16
+msgid "Rules work by country only"
+msgstr "Regels werken alleen per land"
+
+#: admin/views/tab-pro.php:16
+msgid "Block by state or postcode"
+msgstr "Blokkeren per staat of postcode"
+
+#: admin/views/tab-pro.php:17
+msgid "Cash on delivery causes failed orders abroad"
+msgstr "Rembours leidt tot mislukte bestellingen in het buitenland"
+
+#: admin/views/tab-pro.php:17
+msgid "Shown to everyone"
+msgstr "Voor iedereen zichtbaar"
+
+#: admin/views/tab-pro.php:17
+msgid "Hidden in the countries you choose"
+msgstr "Verborgen in de landen die je kiest"
+
+#: admin/views/tab-pro.php:18
+msgid "Only one size is restricted"
+msgstr "Alleen één maat is beperkt"
+
+#: admin/views/tab-pro.php:18
+msgid "The whole product follows one rule"
+msgstr "Het hele product volgt één regel"
+
+#: admin/views/tab-pro.php:18
+msgid "A rule for that variation"
+msgstr "Een regel voor die variatie"
+
+#: admin/views/tab-pro.php:23
+msgid "Products"
+msgstr "Producten"
+
+#: admin/views/tab-pro.php:24
+msgid "Product country rules, 3 restriction modes, custom message"
+msgstr "Landregels per product, 3 beperkingsmodi, eigen melding"
+
+#: admin/views/tab-pro.php:25
+msgid "Country content shortcodes"
+msgstr "Shortcodes voor inhoud per land"
+
+#: admin/views/tab-pro.php:26
+msgid "Bulk rules by category, tag or attribute, and bulk edit"
+msgstr "Bulkregels per categorie, tag of eigenschap en bulkbewerken"
+
+#: admin/views/tab-pro.php:27
+msgid "State, postcode and variation rules"
+msgstr "Regels per staat, postcode en variatie"
+
+#: admin/views/tab-pro.php:29
+msgid "Checkout"
+msgstr "Afrekenen"
+
+#: admin/views/tab-pro.php:30
+msgid "Cart and checkout protection"
+msgstr "Bescherming van winkelwagen en afrekenen"
+
+#: admin/views/tab-pro.php:31
+msgid "Payment method restrictions by country"
+msgstr "Betaalmethoden beperken per land"
+
+#: admin/views/tab-pro.php:33
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+#: admin/views/tab-pro.php:34
+msgid "Preview your store with \"Test as country\""
+msgstr "Bekijk je winkel met \"Testen als land\""
+
+#: admin/views/tab-pro.php:35
+msgid "Analytics dashboard"
+msgstr "Analysedashboard"
+
+#: admin/views/tab-pro.php:36
+msgid "Rule testing tools"
+msgstr "Hulpmiddelen om regels te testen"
+
+#: admin/views/tab-pro.php:41
+msgid "Do I lose my current rules?"
+msgstr "Raak ik mijn huidige regels kwijt?"
+
+#: admin/views/tab-pro.php:41
+msgid "No. PRO uses the same settings and product rules. Activate PRO first, while the free plugin is still installed."
+msgstr "Nee. PRO gebruikt dezelfde instellingen en productregels. Activeer eerst PRO terwijl de gratis plugin nog geïnstalleerd is."
+
+#: admin/views/tab-pro.php:42
+msgid "Do I need a paid location service?"
+msgstr "Heb ik een betaalde locatiedienst nodig?"
+
+#: admin/views/tab-pro.php:42
+msgid "No. It uses WooCommerce geolocation, the same as the free plugin."
+msgstr "Nee. Het gebruikt WooCommerce-geolocatie, net als de gratis plugin."
+
+#: admin/views/tab-pro.php:43
+msgid "Does the free plugin keep working?"
+msgstr "Blijft de gratis plugin werken?"
+
+#: admin/views/tab-pro.php:43
+msgid "Yes. Nothing in the free plugin is limited or time-bound."
+msgstr "Ja. Niets in de gratis plugin is beperkt of tijdgebonden."
+
+#: admin/views/tab-pro.php:44
+msgid "Does it work with block checkout?"
+msgstr "Werkt het met de blokkassa?"
+
+#: admin/views/tab-pro.php:44
+msgid "Yes. State and postcode rules apply to both classic and block checkout."
+msgstr "Ja. Regels per staat en postcode gelden voor de klassieke en de blokkassa."
+
+#: admin/views/tab-pro.php:45
+msgid "Does it work with WPML and Subscriptions?"
+msgstr "Werkt het met WPML en Subscriptions?"
+
+#: admin/views/tab-pro.php:45
+msgid "Yes, along with Product Bundles, WP Rocket, SiteGround Speed Optimizer and Price Based on Country."
+msgstr "Ja, en ook met Product Bundles, WP Rocket, SiteGround Speed Optimizer en Price Based on Country."
+
+#: admin/views/tab-pro.php:48
+msgid "Yes"
+msgstr "Ja"
+
+#: admin/views/tab-pro.php:49
+msgid "No"
+msgstr "Nee"
+
+#: admin/views/tab-pro.php:56
+msgid "New customer offer"
+msgstr "Aanbieding voor nieuwe klanten"
+
+#: admin/views/tab-pro.php:57
+msgid "Take 20% off your first order"
+msgstr "20% korting op je eerste bestelling"
+
+#: admin/views/tab-pro.php:58
+msgid "Enter the code at checkout. One use for each customer. Not valid on sale items."
+msgstr "Vul de code in bij het afrekenen. Eenmaal per klant. Niet geldig op afgeprijsde artikelen."
+
+#: admin/views/tab-pro.php:62
+msgid "Coupon code"
+msgstr "Kortingscode"
+
+#: admin/views/tab-pro.php:63
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: admin/views/tab-pro.php:63
+msgid "Copy code"
+msgstr "Code kopiëren"
+
+#: admin/views/tab-pro.php:71
+msgid "GeoBlock PRO"
+msgstr "GeoBlock PRO"
+
+#: admin/views/tab-pro.php:72
+msgid "Control what sells where"
+msgstr "Bepaal wat waar wordt verkocht"
+
+#: admin/views/tab-pro.php:73
+msgid "Set one rule for a category, a state or a payment method. GeoBlock PRO applies it across your store."
+msgstr "Stel één regel in voor een categorie, staat of betaalmethode. GeoBlock PRO past die toe in je hele winkel."
+
+#: admin/views/tab-pro.php:76
+msgid "See what's included"
+msgstr "Bekijk wat erin zit"
+
+#: admin/views/tab-pro.php:79
+#: admin/views/tab-pro.php:213
+msgid "14-day money-back guarantee"
+msgstr "14 dagen geld-terug-garantie"
+
+#: admin/views/tab-pro.php:80
+#: admin/views/tab-pro.php:214
+msgid "Priority email support"
+msgstr "E-mailsupport met voorrang"
+
+#: admin/views/tab-pro.php:87
+msgid "Store rules"
+msgstr "Winkelregels"
+
+#: admin/views/tab-pro.php:87
+msgid "Sample"
+msgstr "Voorbeeld"
+
+#: admin/views/tab-pro.php:88
+msgid "Category: Alcohol"
+msgstr "Categorie: Alcohol"
+
+#: admin/views/tab-pro.php:88
+msgid "Blocked in India and UAE"
+msgstr "Geblokkeerd in India en de VAE"
+
+#: admin/views/tab-pro.php:88
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:90
+msgid "Active"
+msgstr "Actief"
+
+#: admin/views/tab-pro.php:89
+msgid "State: Utah"
+msgstr "Staat: Utah"
+
+#: admin/views/tab-pro.php:89
+msgid "Checked at cart and checkout"
+msgstr "Gecontroleerd bij winkelwagen en afrekenen"
+
+#: admin/views/tab-pro.php:90
+msgid "Cash on delivery"
+msgstr "Rembours"
+
+#: admin/views/tab-pro.php:90
+msgid "Hidden for US visitors"
+msgstr "Verborgen voor bezoekers uit de VS"
+
+#: admin/views/tab-pro.php:92
+msgid "Blocked this week"
+msgstr "Deze week geblokkeerd"
+
+#: admin/views/tab-pro.php:96
+msgid "No paid API"
+msgstr "Geen betaalde API"
+
+#: admin/views/tab-pro.php:97
+msgid "1 rule"
+msgstr "1 regel"
+
+#: admin/views/tab-pro.php:97
+msgid "500 products covered"
+msgstr "500 producten gedekt"
+
+#: admin/views/tab-pro.php:102
+msgid "Rule your catalog at once"
+msgstr "Regel je hele catalogus in één keer"
+
+#: admin/views/tab-pro.php:102
+msgid "By category, tag, attribute or the whole store"
+msgstr "Per categorie, tag, eigenschap of de hele winkel"
+
+#: admin/views/tab-pro.php:103
+msgid "Control checkout too"
+msgstr "Beheer ook het afrekenen"
+
+#: admin/views/tab-pro.php:103
+msgid "Hide payment methods by country"
+msgstr "Verberg betaalmethoden per land"
+
+#: admin/views/tab-pro.php:104
+msgid "See what is blocked"
+msgstr "Zie wat wordt geblokkeerd"
+
+#: admin/views/tab-pro.php:104
+msgid "Top countries and rules in one dashboard"
+msgstr "Toplanden en -regels in één dashboard"
+
+#: admin/views/tab-pro.php:108
+msgid "Before and after"
+msgstr "Voor en na"
+
+#: admin/views/tab-pro.php:109
+msgid "Stop editing products one by one"
+msgstr "Stop met producten één voor één bewerken"
+
+#: admin/views/tab-pro.php:115
+msgid "Your situation"
+msgstr "Jouw situatie"
+
+#: admin/views/tab-pro.php:116
+#: admin/views/tab-pro.php:124
+msgid "With Free"
+msgstr "Met Free"
+
+#: admin/views/tab-pro.php:117
+#: admin/views/tab-pro.php:125
+msgid "With PRO"
+msgstr "Met PRO"
+
+#: admin/views/tab-pro.php:133
+msgid "What you unlock"
+msgstr "Wat je ontgrendelt"
+
+#: admin/views/tab-pro.php:134
+msgid "Rules for every market"
+msgstr "Regels voor elke markt"
+
+#: admin/views/tab-pro.php:138
+msgid "State and postcode rules"
+msgstr "Regels per staat en postcode"
+
+#: admin/views/tab-pro.php:139
+msgid "Sell alcohol, CBD or fireworks only where allowed. Use exact, wildcard or range postcodes, checked at cart and checkout."
+msgstr "Verkoop alcohol, CBD of vuurwerk alleen waar het mag. Gebruik exacte postcodes, jokers of bereiken, gecontroleerd bij winkelwagen en afrekenen."
+
+#: admin/views/tab-pro.php:143
+msgid "Variation rules"
+msgstr "Variatieregels"
+
+#: admin/views/tab-pro.php:144
+msgid "Keep a product on sale while blocking the one size or version a country does not allow."
+msgstr "Houd een product in de verkoop en blokkeer alleen de maat of versie die een land niet toestaat."
+
+#: admin/views/tab-pro.php:145
+msgid "Bottle, 500 ml"
+msgstr "Fles, 500 ml"
+
+#: admin/views/tab-pro.php:145
+msgid "All countries"
+msgstr "Alle landen"
+
+#: admin/views/tab-pro.php:146
+msgid "Bottle, 1 litre"
+msgstr "Fles, 1 liter"
+
+#: admin/views/tab-pro.php:146
+msgid "Not in UAE"
+msgstr "Niet in de VAE"
+
+#: admin/views/tab-pro.php:149
+msgid "Analytics"
+msgstr "Analyses"
+
+#: admin/views/tab-pro.php:150
+msgid "See how often rules apply, which countries are affected and which rules matter most. Sample data shown."
+msgstr "Zie hoe vaak regels gelden, welke landen geraakt worden en welke regels het belangrijkst zijn. Voorbeeldgegevens."
+
+#: admin/views/tab-pro.php:154
+msgid "Rule testing"
+msgstr "Regels testen"
+
+#: admin/views/tab-pro.php:155
+msgid "Pick a product or payment method and a country, and see the result before a customer does."
+msgstr "Kies een product of betaalmethode en een land, en zie het resultaat vóór de klant."
+
+#: admin/views/tab-pro.php:156
+msgid "Leather Jacket in Canada"
+msgstr "Leren jas in Canada"
+
+#: admin/views/tab-pro.php:156
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+#: admin/views/tab-pro.php:157
+msgid "Leather Jacket in the UK"
+msgstr "Leren jas in het Verenigd Koninkrijk"
+
+#: admin/views/tab-pro.php:157
+msgid "Allowed"
+msgstr "Toegestaan"
+
+#: admin/views/tab-pro.php:162
+msgid "Compare"
+msgstr "Vergelijken"
+
+#: admin/views/tab-pro.php:163
+msgid "Free vs PRO, side by side"
+msgstr "Free en PRO naast elkaar"
+
+#: admin/views/tab-pro.php:169
+msgid "Feature"
+msgstr "Functie"
+
+#: admin/views/tab-pro.php:170
+msgid "Free"
+msgstr "Free"
+
+#: admin/views/tab-pro.php:170
+msgid "Your plan"
+msgstr "Jouw pakket"
+
+#: admin/views/tab-pro.php:171
+msgid "PRO"
+msgstr "PRO"
+
+#: admin/views/tab-pro.php:171
+msgid "Recommended"
+msgstr "Aanbevolen"
+
+#: admin/views/tab-pro.php:193
+msgid "Questions before you buy"
+msgstr "Vragen vóór je koopt"
+
+#: admin/views/tab-pro.php:210
+msgid "Selling to more countries? Make the rules do the work."
+msgstr "Verkoop je naar meer landen? Laat de regels het werk doen."
+
+#: admin/views/tab-pro.php:211
+msgid "Your current settings and product rules move to PRO."
+msgstr "Je huidige instellingen en productregels gaan mee naar PRO."
+
+#: admin/views/tab-pro.php:216
+msgid "Get started with PRO"
+msgstr "Aan de slag met PRO"
+
+#: includes/class-geoblock-frontend.php:110
+msgid "This product is not available in your country."
+msgstr "Dit product is niet beschikbaar in jouw land."
+
+#: includes/class-geoblock-frontend.php:111
+msgid "Product not available"
+msgstr "Product niet beschikbaar"
+
+#. translators: %s: product name
+#: includes/class-geoblock-frontend.php:296
+#, php-format
+msgid "\"%s\" has been removed from your cart as it is not available in your country."
+msgstr "\"%s\" is uit je winkelwagen verwijderd omdat het niet beschikbaar is in jouw land."
+
+#: includes/class-geoblock-frontend.php:334
+msgid "Your cart contains a product that is not available in your country. Please remove it before placing your order."
+msgstr "Je winkelwagen bevat een product dat niet beschikbaar is in jouw land. Verwijder het voordat je bestelt."
+
+#: includes/class-geoblock-frontend.php:383
+#: includes/class-geoblock-shortcodes.php:198
+msgid "This product is not available for purchase in your country."
+msgstr "Dit product kan niet worden gekocht in jouw land."
+
+#. translators: %s: country name and flag
+#: includes/class-geoblock-geolocation.php:205
+#, php-format
+msgid "GeoBlock test: %s (click to exit)"
+msgstr "GeoBlock-test: %s (klik om te stoppen)"
+
+#: includes/class-geoblock-geolocation.php:275
+msgid "Test as:"
+msgstr "Testen als:"
+
+#: includes/class-geoblock-geolocation.php:278
+msgid "Exit test mode"
+msgstr "Testmodus verlaten"
+
+#: includes/class-geoblock-geolocation.php:280
+msgid "My real location"
+msgstr "Mijn echte locatie"
+
+#: includes/class-geoblock-geolocation.php:286
+msgid "Apply"
+msgstr "Toepassen"
+
+#: includes/class-geoblock-health.php:59
+msgid "WooCommerce geolocation"
+msgstr "WooCommerce-geolocatie"
+
+#: includes/class-geoblock-health.php:66
+msgid "Enabled (with page caching support)."
+msgstr "Ingeschakeld (met ondersteuning voor paginacache)."
+
+#: includes/class-geoblock-health.php:67
+msgid "Enabled."
+msgstr "Ingeschakeld."
+
+#. translators: %s: WooCommerce settings URL
+#: includes/class-geoblock-health.php:76
+#, php-format
+msgid "Not enabled. Guests fall back to your store base country. Set \"Default customer location\" to Geolocate in <a href=\"%s\">WooCommerce &rarr; Settings &rarr; General</a>."
+msgstr "Niet ingeschakeld. Gasten krijgen het basisland van je winkel. Zet \"Standaard klantlocatie\" op Geolocatie via <a href=\"%s\">WooCommerce &rarr; Instellingen &rarr; Algemeen</a>."
+
+#: includes/class-geoblock-health.php:83
+msgid "IP country data"
+msgstr "Landgegevens op IP"
+
+#: includes/class-geoblock-health.php:90
+msgid "Your host or CDN passes the visitor country in a request header."
+msgstr "Je host of CDN geeft het land van de bezoeker door in een requestheader."
+
+#: includes/class-geoblock-health.php:103
+msgid "MaxMind GeoLite2 database is installed."
+msgstr "De MaxMind GeoLite2-database is geïnstalleerd."
+
+#: includes/class-geoblock-health.php:111
+msgid "A MaxMind license key is saved. WooCommerce downloads the database on its schedule - check back shortly."
+msgstr "Er is een MaxMind-licentiesleutel opgeslagen. WooCommerce downloadt de database volgens planning; kijk zo nog eens."
+
+#. translators: %s: WooCommerce integration settings URL
+#: includes/class-geoblock-health.php:120
+#, php-format
+msgid "No country data source found. Add a free MaxMind license key in <a href=\"%s\">WooCommerce &rarr; Settings &rarr; Integration</a>, or use a host/CDN (such as Cloudflare) that passes the visitor country."
+msgstr "Geen bron voor landgegevens gevonden. Voeg een gratis MaxMind-sleutel toe via <a href=\"%s\">WooCommerce &rarr; Instellingen &rarr; Integratie</a>, of gebruik een host of CDN (zoals Cloudflare) die het land van de bezoeker doorgeeft."
+
+#: includes/class-geoblock-health.php:150
+msgid "Page caching"
+msgstr "Paginacache"
+
+#: includes/class-geoblock-health.php:158
+msgid "A page cache looks active. Set WooCommerce \"Default customer location\" to \"Geolocate (with page caching support)\" so cached pages still use the right country."
+msgstr "Er lijkt een paginacache actief. Zet de WooCommerce-\"Standaard klantlocatie\" op \"Geolocatie (met ondersteuning voor paginacache)\", zodat gecachte pagina's het juiste land blijven gebruiken."
+
+#: includes/class-geoblock-health.php:166
+msgid "A page cache is active and geolocation is in page-caching mode."
+msgstr "Er is een paginacache actief en geolocatie staat in de cachemodus."
+
+#: includes/class-geoblock-health.php:167
+msgid "No page cache detected."
+msgstr "Geen paginacache gevonden."
+
+#: includes/class-geoblock-health.php:172
+msgid "Your detected country"
+msgstr "Jouw herkende land"
+
+#. translators: 1: country name and code, 2: IP address, 3: detection source
+#: includes/class-geoblock-health.php:182
+#, php-format
+msgid "%1$s - IP %2$s - source: %3$s"
+msgstr "%1$s - IP %2$s - bron: %3$s"
+
+#: includes/class-geoblock-health.php:192
+msgid "This looks like a local or private IP, so detection falls back to your store base country. Use \"Test as country\" to simulate visitors."
+msgstr "Dit lijkt een lokaal of privé-IP, dus de herkenning valt terug op het basisland van je winkel. Gebruik \"Testen als land\" om bezoekers te simuleren."
+
+#: includes/class-geoblock-health.php:204
+msgid "Products with country rules"
+msgstr "Producten met landregels"
+
+#: includes/class-geoblock-health.php:223
+msgid "None yet. Open any product and use the \"GeoBlock - Country Restrictions\" box to add a rule."
+msgstr "Nog geen. Open een product en gebruik het vak \"GeoBlock - Landbeperkingen\" om een regel toe te voegen."
+
+#. translators: %d: number of products
+#: includes/class-geoblock-health.php:232
+#, php-format
+msgid "%d product has a country rule."
+msgid_plural "%d products have country rules."
+msgstr[0] "%d product heeft een landregel."
+msgstr[1] "%d producten hebben landregels."
+
+#: includes/class-geoblock-regions.php:23
+msgid "European Union"
+msgstr "Europese Unie"
+
+#: includes/class-geoblock-regions.php:27
+msgid "EEA"
+msgstr "EER"
+
+#: includes/class-geoblock-regions.php:31
+msgid "North America"
+msgstr "Noord-Amerika"
+
+#: includes/class-geoblock-regions.php:35
+msgid "Nordics"
+msgstr "Scandinavische landen"
+
+#: includes/class-geoblock-regions.php:39
+msgid "GCC"
+msgstr "GCC"
+
+#: includes/class-geoblock-regions.php:43
+msgid "ASEAN"
+msgstr "ASEAN"
+
+#: includes/class-geoblock-regions.php:47
+msgid "Australia & NZ"
+msgstr "Australië en Nieuw-Zeeland"
+
+#. translators: %s: WooCommerce plugin URL
+#: windcodex-geoblock.php:79
+#, php-format
+msgid "<strong>GeoBlock Country Restrictions</strong> requires <a href=\"%s\">WooCommerce</a> to be installed and active."
+msgstr "<strong>GeoBlock Country Restrictions</strong> vereist dat <a href=\"%s\">WooCommerce</a> is geïnstalleerd en actief."
+
+#. translators: %s: GeoBlock Pro plugin URL
+#: windcodex-geoblock.php:104
+msgid "<strong>WindCodex GeoBlock</strong> cannot be activated while <strong>GeoBlock Pro</strong> is active."
+msgstr "<strong>WindCodex GeoBlock</strong> kan niet worden geactiveerd zolang <strong>GeoBlock Pro</strong> actief is."
+
+#: windcodex-geoblock.php:167
+msgid "WindCodex GeoBlock requires WooCommerce to be installed and active before activation."
+msgstr "WindCodex GeoBlock vereist dat WooCommerce is geïnstalleerd en actief vóór activering."
+
+#: windcodex-geoblock.php:168
+msgid "Plugin activation failed"
+msgstr "Activeren van de plugin is mislukt"

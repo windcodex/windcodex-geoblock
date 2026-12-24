@@ -13,6 +13,18 @@
 .gg-pro .gg-pro-hero h3 { font-size: 32px; font-weight: 700; line-height: 1.25; color: #2E266D; margin-top: 14px; }
 .gg-pro .gg-pro-lead { font-size: 14px; margin-top: 12px; }
 .gg-pro .gg-pro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.gg-pro .gg-pro-offer { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; padding: 16px 20px; border-left: 4px solid #6347EB; background: linear-gradient(90deg, #F5F3FF, #fff 55%); }
+.gg-pro .gg-pro-offer-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #6347EB; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(99, 71, 235, .3); }
+.gg-pro .gg-pro-offer-ico svg { width: 24px; height: 24px; }
+.gg-pro .gg-pro-offer-body { flex: 1 1 260px; }
+.gg-pro .gg-pro-offer-body h4 { margin: 8px 0 4px; font-size: 18px; line-height: 1.3; color: #2E266D; }
+.gg-pro .gg-pro-offer-body p { margin: 0; font-size: 13px; line-height: 1.6; color: #57537A; }
+.gg-pro .gg-pro-offer-side { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.gg-pro .gg-pro-offer-code { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border: 1px solid #C6B8FB; border-radius: 10px; background: #fff; }
+.gg-pro .gg-pro-offer-code input { width: 110px; border: 0; background: transparent; box-shadow: none; color: #3B2BA8; font-size: 14px; font-weight: 700; letter-spacing: .6px; padding: 0; min-height: 0; }
+.gg-pro .gg-pro-offer-code input:focus { box-shadow: none; outline: 0; }
+.gg-pro .gg-pro-offer-code button { border: 0; border-radius: 7px; background: #EDE9FE; color: #5236DE; font-size: 12px; font-weight: 700; padding: 7px 12px; cursor: pointer; }
+.gg-pro .gg-pro-offer-code button:hover { background: #E0D9FD; }
 .gg-pro a.gg-pro-btn, .gg-pro a.gg-pro-btn-light, .gg-pro a.gg-pro-btn-white { display: inline-block; border-radius: 10px; padding: 11px 20px; font-size: 13px; font-weight: 600; text-decoration: none; line-height: 1.5; }
 .gg-pro a.gg-pro-btn { background: #6347EB; color: #fff; font-weight: 700; box-shadow: 0 6px 16px rgba(99, 71, 235, .35); }
 .gg-pro a.gg-pro-btn:hover { background: #5236DE; color: #fff; }

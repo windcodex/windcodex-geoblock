@@ -1,43 +1,12 @@
-# Copyright (C) 2026 WindCodex
-# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WindCodex GeoBlock 1.2.0\n"
+"Project-Id-Version: WindCodex GeoBlock 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-geoblock\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-12-24T04:50:18+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T06:25:53+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: custom pot script\n"
 "X-Domain: windcodex-geoblock\n"
-
-#. Plugin Name of the plugin
-#: windcodex-geoblock.php
-msgid "WindCodex GeoBlock"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: windcodex-geoblock.php
-msgid "https://windcodex.com/product/woocommerce-country-restriction-plugin/"
-msgstr ""
-
-#. Description of the plugin
-#: windcodex-geoblock.php
-msgid "Restrict WooCommerce products by country using geolocation. Hide products, block purchases, or show a custom message per product. No API key required."
-msgstr ""
-
-#. Author of the plugin
-#: windcodex-geoblock.php
-msgid "WindCodex"
-msgstr ""
-
-#. Author URI of the plugin
-#: windcodex-geoblock.php
-msgid "https://www.windcodex.com"
-msgstr ""
 
 #: admin/class-geoblock-admin.php:41
 msgid "GeoBlock Settings"
@@ -117,7 +86,6 @@ msgstr ""
 msgid "No restrictions - product available to all countries."
 msgstr ""
 
-#. translators: %s: country list
 #. translators: %s: country names
 #: admin/class-geoblock-admin.php:294
 #: admin/views/product-meta-box.php:123
@@ -125,7 +93,6 @@ msgstr ""
 msgid "Customers from %s cannot purchase this product."
 msgstr ""
 
-#. translators: %s: country list
 #. translators: %s: country names
 #: admin/class-geoblock-admin.php:296
 #: admin/views/product-meta-box.php:117
@@ -488,6 +455,7 @@ msgid_plural "%d advanced options are on."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: number of options switched on
 #: admin/views/settings-page.php:395
 msgid "No advanced options are on."
 msgstr ""
@@ -581,6 +549,7 @@ msgstr[1] ""
 msgid "See the checks below for details."
 msgstr ""
 
+#. translators: %d: number of checks that need attention
 #: admin/views/settings-page.php:542
 msgid "No setup problems found."
 msgstr ""
@@ -805,245 +774,269 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: admin/views/tab-pro.php:55
-msgid "GeoBlock PRO"
-msgstr ""
-
 #: admin/views/tab-pro.php:56
-msgid "Control what sells where"
+msgid "New customer offer"
 msgstr ""
 
 #: admin/views/tab-pro.php:57
-msgid "Set one rule for a category, a state or a payment method. GeoBlock PRO applies it across your store."
+msgid "Take 20% off your first order"
 msgstr ""
 
-#: admin/views/tab-pro.php:60
-msgid "See what's included"
+#: admin/views/tab-pro.php:58
+msgid "Enter the code at checkout. One use for each customer. Not valid on sale items."
+msgstr ""
+
+#: admin/views/tab-pro.php:62
+msgid "Coupon code"
 msgstr ""
 
 #: admin/views/tab-pro.php:63
-#: admin/views/tab-pro.php:197
-msgid "14-day money-back guarantee"
+msgid "Copied"
 msgstr ""
 
-#: admin/views/tab-pro.php:64
-#: admin/views/tab-pro.php:198
-msgid "Priority email support"
-msgstr ""
-
-#: admin/views/tab-pro.php:71
-msgid "Store rules"
+#: admin/views/tab-pro.php:63
+msgid "Copy code"
 msgstr ""
 
 #: admin/views/tab-pro.php:71
-msgid "Sample"
+msgid "GeoBlock PRO"
 msgstr ""
 
 #: admin/views/tab-pro.php:72
-msgid "Category: Alcohol"
-msgstr ""
-
-#: admin/views/tab-pro.php:72
-msgid "Blocked in India and UAE"
-msgstr ""
-
-#: admin/views/tab-pro.php:72
-#: admin/views/tab-pro.php:73
-#: admin/views/tab-pro.php:74
-msgid "Active"
+msgid "Control what sells where"
 msgstr ""
 
 #: admin/views/tab-pro.php:73
-msgid "State: Utah"
-msgstr ""
-
-#: admin/views/tab-pro.php:73
-msgid "Checked at cart and checkout"
-msgstr ""
-
-#: admin/views/tab-pro.php:74
-msgid "Cash on delivery"
-msgstr ""
-
-#: admin/views/tab-pro.php:74
-msgid "Hidden for US visitors"
+msgid "Set one rule for a category, a state or a payment method. GeoBlock PRO applies it across your store."
 msgstr ""
 
 #: admin/views/tab-pro.php:76
-msgid "Blocked this week"
+msgid "See what's included"
+msgstr ""
+
+#: admin/views/tab-pro.php:79
+#: admin/views/tab-pro.php:213
+msgid "14-day money-back guarantee"
 msgstr ""
 
 #: admin/views/tab-pro.php:80
-msgid "No paid API"
-msgstr ""
-
-#: admin/views/tab-pro.php:81
-msgid "1 rule"
-msgstr ""
-
-#: admin/views/tab-pro.php:81
-msgid "500 products covered"
-msgstr ""
-
-#: admin/views/tab-pro.php:86
-msgid "Rule your catalog at once"
-msgstr ""
-
-#: admin/views/tab-pro.php:86
-msgid "By category, tag, attribute or the whole store"
+#: admin/views/tab-pro.php:214
+msgid "Priority email support"
 msgstr ""
 
 #: admin/views/tab-pro.php:87
-msgid "Control checkout too"
+msgid "Store rules"
 msgstr ""
 
 #: admin/views/tab-pro.php:87
-msgid "Hide payment methods by country"
+msgid "Sample"
 msgstr ""
 
 #: admin/views/tab-pro.php:88
-msgid "See what is blocked"
+msgid "Category: Alcohol"
 msgstr ""
 
 #: admin/views/tab-pro.php:88
-msgid "Top countries and rules in one dashboard"
+msgid "Blocked in India and UAE"
+msgstr ""
+
+#: admin/views/tab-pro.php:88
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:90
+msgid "Active"
+msgstr ""
+
+#: admin/views/tab-pro.php:89
+msgid "State: Utah"
+msgstr ""
+
+#: admin/views/tab-pro.php:89
+msgid "Checked at cart and checkout"
+msgstr ""
+
+#: admin/views/tab-pro.php:90
+msgid "Cash on delivery"
+msgstr ""
+
+#: admin/views/tab-pro.php:90
+msgid "Hidden for US visitors"
 msgstr ""
 
 #: admin/views/tab-pro.php:92
+msgid "Blocked this week"
+msgstr ""
+
+#: admin/views/tab-pro.php:96
+msgid "No paid API"
+msgstr ""
+
+#: admin/views/tab-pro.php:97
+msgid "1 rule"
+msgstr ""
+
+#: admin/views/tab-pro.php:97
+msgid "500 products covered"
+msgstr ""
+
+#: admin/views/tab-pro.php:102
+msgid "Rule your catalog at once"
+msgstr ""
+
+#: admin/views/tab-pro.php:102
+msgid "By category, tag, attribute or the whole store"
+msgstr ""
+
+#: admin/views/tab-pro.php:103
+msgid "Control checkout too"
+msgstr ""
+
+#: admin/views/tab-pro.php:103
+msgid "Hide payment methods by country"
+msgstr ""
+
+#: admin/views/tab-pro.php:104
+msgid "See what is blocked"
+msgstr ""
+
+#: admin/views/tab-pro.php:104
+msgid "Top countries and rules in one dashboard"
+msgstr ""
+
+#: admin/views/tab-pro.php:108
 msgid "Before and after"
 msgstr ""
 
-#: admin/views/tab-pro.php:93
+#: admin/views/tab-pro.php:109
 msgid "Stop editing products one by one"
 msgstr ""
 
-#: admin/views/tab-pro.php:99
+#: admin/views/tab-pro.php:115
 msgid "Your situation"
 msgstr ""
 
-#: admin/views/tab-pro.php:100
-#: admin/views/tab-pro.php:108
+#: admin/views/tab-pro.php:116
+#: admin/views/tab-pro.php:124
 msgid "With Free"
 msgstr ""
 
-#: admin/views/tab-pro.php:101
-#: admin/views/tab-pro.php:109
+#: admin/views/tab-pro.php:117
+#: admin/views/tab-pro.php:125
 msgid "With PRO"
 msgstr ""
 
-#: admin/views/tab-pro.php:117
+#: admin/views/tab-pro.php:133
 msgid "What you unlock"
 msgstr ""
 
-#: admin/views/tab-pro.php:118
+#: admin/views/tab-pro.php:134
 msgid "Rules for every market"
 msgstr ""
 
-#: admin/views/tab-pro.php:122
+#: admin/views/tab-pro.php:138
 msgid "State and postcode rules"
 msgstr ""
 
-#: admin/views/tab-pro.php:123
+#: admin/views/tab-pro.php:139
 msgid "Sell alcohol, CBD or fireworks only where allowed. Use exact, wildcard or range postcodes, checked at cart and checkout."
 msgstr ""
 
-#: admin/views/tab-pro.php:127
+#: admin/views/tab-pro.php:143
 msgid "Variation rules"
 msgstr ""
 
-#: admin/views/tab-pro.php:128
+#: admin/views/tab-pro.php:144
 msgid "Keep a product on sale while blocking the one size or version a country does not allow."
 msgstr ""
 
-#: admin/views/tab-pro.php:129
+#: admin/views/tab-pro.php:145
 msgid "Bottle, 500 ml"
 msgstr ""
 
-#: admin/views/tab-pro.php:129
+#: admin/views/tab-pro.php:145
 msgid "All countries"
 msgstr ""
 
-#: admin/views/tab-pro.php:130
+#: admin/views/tab-pro.php:146
 msgid "Bottle, 1 litre"
 msgstr ""
 
-#: admin/views/tab-pro.php:130
+#: admin/views/tab-pro.php:146
 msgid "Not in UAE"
 msgstr ""
 
-#: admin/views/tab-pro.php:133
+#: admin/views/tab-pro.php:149
 msgid "Analytics"
 msgstr ""
 
-#: admin/views/tab-pro.php:134
+#: admin/views/tab-pro.php:150
 msgid "See how often rules apply, which countries are affected and which rules matter most. Sample data shown."
 msgstr ""
 
-#: admin/views/tab-pro.php:138
+#: admin/views/tab-pro.php:154
 msgid "Rule testing"
 msgstr ""
 
-#: admin/views/tab-pro.php:139
+#: admin/views/tab-pro.php:155
 msgid "Pick a product or payment method and a country, and see the result before a customer does."
 msgstr ""
 
-#: admin/views/tab-pro.php:140
+#: admin/views/tab-pro.php:156
 msgid "Leather Jacket in Canada"
 msgstr ""
 
-#: admin/views/tab-pro.php:140
+#: admin/views/tab-pro.php:156
 msgid "Blocked"
 msgstr ""
 
-#: admin/views/tab-pro.php:141
+#: admin/views/tab-pro.php:157
 msgid "Leather Jacket in the UK"
 msgstr ""
 
-#: admin/views/tab-pro.php:141
+#: admin/views/tab-pro.php:157
 msgid "Allowed"
 msgstr ""
 
-#: admin/views/tab-pro.php:146
+#: admin/views/tab-pro.php:162
 msgid "Compare"
 msgstr ""
 
-#: admin/views/tab-pro.php:147
+#: admin/views/tab-pro.php:163
 msgid "Free vs PRO, side by side"
 msgstr ""
 
-#: admin/views/tab-pro.php:153
+#: admin/views/tab-pro.php:169
 msgid "Feature"
 msgstr ""
 
-#: admin/views/tab-pro.php:154
+#: admin/views/tab-pro.php:170
 msgid "Free"
 msgstr ""
 
-#: admin/views/tab-pro.php:154
+#: admin/views/tab-pro.php:170
 msgid "Your plan"
 msgstr ""
 
-#: admin/views/tab-pro.php:155
+#: admin/views/tab-pro.php:171
 msgid "PRO"
 msgstr ""
 
-#: admin/views/tab-pro.php:155
+#: admin/views/tab-pro.php:171
 msgid "Recommended"
 msgstr ""
 
-#: admin/views/tab-pro.php:177
+#: admin/views/tab-pro.php:193
 msgid "Questions before you buy"
 msgstr ""
 
-#: admin/views/tab-pro.php:194
+#: admin/views/tab-pro.php:210
 msgid "Selling to more countries? Make the rules do the work."
 msgstr ""
 
-#: admin/views/tab-pro.php:195
+#: admin/views/tab-pro.php:211
 msgid "Your current settings and product rules move to PRO."
 msgstr ""
 
-#: admin/views/tab-pro.php:200
+#: admin/views/tab-pro.php:216
 msgid "Get started with PRO"
 msgstr ""
 

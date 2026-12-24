@@ -50,6 +50,22 @@ $gg_pro_no  = '<span aria-hidden="true">&ndash;</span><span class="screen-reader
 ?>
 <div class="gg-pro">
 
+	<div class="gg-pro-card gg-pro-offer">
+		<span class="gg-pro-offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+		<div class="gg-pro-offer-body">
+			<span class="gg-pro-eyebrow"><?php esc_html_e( 'New customer offer', 'windcodex-geoblock' ); ?></span>
+			<h4><?php esc_html_e( 'Take 20% off your first order', 'windcodex-geoblock' ); ?></h4>
+			<p><?php esc_html_e( 'Enter the code at checkout. One use for each customer. Not valid on sale items.', 'windcodex-geoblock' ); ?></p>
+		</div>
+		<div class="gg-pro-offer-side">
+			<div class="gg-pro-offer-code">
+				<input type="text" id="gg-offer-code" readonly value="WELCOME20" aria-label="<?php esc_attr_e( 'Coupon code', 'windcodex-geoblock' ); ?>">
+				<button type="button" data-gg-offer-copy="#gg-offer-code" data-gg-offer-copied="<?php esc_attr_e( 'Copied', 'windcodex-geoblock' ); ?>"><?php esc_html_e( 'Copy code', 'windcodex-geoblock' ); ?></button>
+			</div>
+			<a class="gg-pro-btn" href="<?php echo esc_url( $gg_pro_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $gg_pro_cta ); ?></a>
+		</div>
+	</div>
+
 	<div class="gg-pro-card gg-pro-hero">
 		<div class="gg-pro-hero-text">
 			<span class="gg-pro-eyebrow"><?php esc_html_e( 'GeoBlock PRO', 'windcodex-geoblock' ); ?></span>
