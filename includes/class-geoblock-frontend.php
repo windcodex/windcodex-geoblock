@@ -91,6 +91,15 @@ class GeoBlock_Frontend {
 
 		// -- Always redirect if a redirect URL is configured --
 		if ( $redirect_url ) {
+			// The store owner chose this address, so it may be on another site.
+			$host = (string) wp_parse_url( $redirect_url, PHP_URL_HOST );
+			add_filter(
+				'allowed_redirect_hosts',
+				static function ( array $hosts ) use ( $host ): array {
+					$hosts[] = $host;
+					return $hosts;
+				}
+			);
 			wp_safe_redirect( esc_url_raw( $redirect_url ), 302 );
 			exit;
 		}

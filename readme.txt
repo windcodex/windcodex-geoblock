@@ -1,22 +1,22 @@
 === WindCodex GeoBlock – WooCommerce Country Restriction & Geo Blocking ===
 Contributors: windcodex
-Tags: woocommerce, country restriction, geo blocking, woocommerce country restrictions, restrict products by country
+Tags: geoblock, geo blocking, country restriction, restrict products by country, woocommerce country restrictions
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Hide or block WooCommerce products by country, or sell only to chosen countries. Uses built-in WooCommerce geolocation, no paid API. Free.
+GeoBlock for WooCommerce: hide or block products by country, or sell only to chosen countries. Built-in geolocation, no paid API. Free.
 
 == Description ==
 
 **Sell where you can ship. Hide, block or limit products by country – automatically.**
 
-**WindCodex GeoBlock** lets you restrict WooCommerce products by country using WooCommerce's built-in geolocation – no paid API, no third-party service, no code required.
+**WindCodex GeoBlock** lets you restrict WooCommerce products by country using WooCommerce's built-in geolocation – no paid API, no account, no code required.
 
 Whether you need to comply with local laws, honour export restrictions, manage licensing territories, or simply limit shipping to countries you serve – GeoBlock gives you per-product country control in minutes.
 
@@ -56,8 +56,9 @@ Product stays visible in the catalog. On the product page, the Add to Cart butto
 * **Redirect on restriction** – In Hide mode, send restricted visitors to any URL instead of a 404 page.
 * **Cart & checkout protection** – Restricted products added to cart before a rule was applied are automatically removed, with a clear customer notice.
 * **Server-side add-to-cart validation** – Blocks direct POST, REST API, and AJAX add-to-cart attempts. Not just client-side.
-* **Smart country detection (6 layers)** – Shipping address → billing address → WC session → transient cache → MaxMind GeoLite2 → store base country. No manual input needed.
-* **Cloudflare IP support** – Reads `CF-Connecting-IP` automatically for sites behind Cloudflare.
+* **Smart country detection (6 layers)** – Shipping address → billing address → WC session → transient cache → WooCommerce IP geolocation → store base country. No manual input needed.
+* **Cloudflare support** – Reads the visitor IP and country that Cloudflare sends, after checking the request really came from Cloudflare.
+* **Your own proxy** – Proxies on a private network work as they are. Add a public load balancer with the `geoblock_trusted_proxies` filter.
 * **Force Geolocation option** – Ignore saved addresses and always detect country from current IP.
 * **Session & transient caching** – Country detection results cached per session. Zero repeated geolocation lookups.
 * **Admin debug toolbar** – Shows detected country, IP address, detection source, and a settings link. Visible to admins only.
@@ -125,7 +126,7 @@ Pages that use these shortcodes are marked as not cacheable (`DONOTCACHEPAGE`) s
 * WooCommerce 7.0 or higher
 * PHP 7.4 or higher
 * WooCommerce Geolocation must be enabled: **WooCommerce Settings > General > Default customer location > Geolocate**
-* For IP lookups, either a free MaxMind license key (**WooCommerce > Settings > Integration**) or a host/CDN that passes the visitor's country, such as Cloudflare
+* For IP lookups on your own server, a free MaxMind license key (**WooCommerce > Settings > Integration**) or Cloudflare with IP Geolocation turned on. Without either, WooCommerce uses an outside lookup service (see External Services)
 
 = GeoBlock Pro =
 
@@ -138,7 +139,7 @@ The free plugin is fully working. GeoBlock Pro adds bulk category rules, payment
 * **Server-side checks** – restricted products are blocked on the server, not only in the browser.
 * **Permission-checked settings** – only users who can manage WooCommerce can change country rules.
 * **Safe messages** – restriction messages allow only WordPress-safe HTML.
-* **Stays on your server** – visitor IP addresses are used only to find the country, and no data is sent to external servers.
+* **Clear about lookups** – add a free MaxMind key to look up countries on your own server; without it, WooCommerce sends the visitor's IP address to an outside lookup service.
 
 = Documentation & Support =
 
@@ -152,16 +153,26 @@ The free plugin is fully working. GeoBlock Pro adds bulk category rules, payment
 * **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
 * **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
 * **[SwitchUser](https://wordpress.org/plugins/windcodex-switchuser/)** – Switch to any user or log in as a customer in one click, with no passwords.
+* **[PromiseDate](https://wordpress.org/plugins/windcodex-promisedate/)** – Show estimated delivery dates in WooCommerce and track every order's ship-by deadline.
 
 Explore everything at [windcodex.com](https://windcodex.com/).
 
 = Privacy =
 
-GeoBlock uses the visitor's IP address solely to determine their country. No personal data is stored permanently. Detection results are cached in WooCommerce session storage and WordPress transients with a 1-hour TTL. No data is sent to external servers. This plugin does not collect, sell, or share any visitor data.
+GeoBlock uses the visitor's IP address solely to determine their country. Detection results are cached in WooCommerce session storage and WordPress transients with a 1-hour TTL. If no MaxMind database is available, the IP address is sent to an outside geolocation service (see External Services). GeoBlock does not sell visitor data.
 
 = External Services =
 
-GeoBlock does not connect to any external service. Country detection uses WooCommerce's built-in geolocation. If you enable MaxMind GeoLite2 in WooCommerce, WooCommerce itself (not GeoBlock) downloads that database.
+GeoBlock finds a visitor's country with WooCommerce's geolocation. If a MaxMind GeoLite2 database is set up in WooCommerce, the lookup runs on your own server (WooCommerce downloads the database from MaxMind).
+
+Cloudflare's country header, or your web server's own GeoIP value, is used first when present, and then nothing is looked up.
+
+Otherwise, if there is no database, or it returns no country, GeoBlock asks WooCommerce to use an outside service. This happens when a visitor's country has to be detected from their IP address and is not already cached. The visitor's IP address is sent to one of:
+
+* ipinfo.io – [terms](https://ipinfo.io/terms-of-service), [privacy policy](https://ipinfo.io/privacy-policy)
+* country.is – [service information](https://country.is/)
+
+If that also returns nothing, WooCommerce may ask api64.ipify.org, ipecho.net, ident.me or tnedi.me for your server's public IP address and look that up instead.
 
 = Bundled Third-Party Code =
 
@@ -191,7 +202,7 @@ None. GeoBlock does not bundle third-party libraries, fonts or tracking scripts.
 
 = Does this plugin require any API key or account? =
 
-No paid service or GeoBlock account is needed. GeoBlock uses WooCommerce's own geolocation. If your host or CDN passes the visitor's country (for example Cloudflare), that works with no extra setup. Otherwise WooCommerce looks up the country in the MaxMind GeoLite2 database, which needs a free MaxMind license key under **WooCommerce > Settings > Integration**. The lookup runs on your own server. Customers with a saved shipping or billing address are detected from that address either way.
+No paid service or GeoBlock account is needed. GeoBlock uses WooCommerce's own geolocation. With a free MaxMind license key under **WooCommerce > Settings > Integration**, WooCommerce looks up the country on your own server. Without it, WooCommerce sends the visitor's IP address to an outside lookup service (see External Services). If your site is behind Cloudflare with IP Geolocation turned on, Cloudflare's country is used and no lookup is needed. Customers with a saved shipping or billing address are detected from that address, unless Force Geolocation is on.
 
 = Which countries can I block or restrict? =
 
@@ -243,7 +254,7 @@ Turn on Debug Mode in **WooCommerce > GeoBlock Restrictions > Advanced**, then u
 
 = Is this plugin GDPR compliant? =
 
-GeoBlock uses the visitor's IP address only to work out their country, keeps the result for one hour (WooCommerce session and WordPress transient), and sends no data to external services. Whether your whole store meets GDPR depends on your setup, so mention country detection in your privacy policy and check with your own advisor.
+GeoBlock uses the visitor's IP address to work out their country and keeps the result for one hour (WooCommerce session and WordPress transient). Without a MaxMind database, the IP address is sent to an outside lookup service (see External Services). Whether your store meets GDPR depends on your setup, so mention country detection and any outside service in your privacy policy and check with your own advisor.
 
 = Does this work with WooCommerce Subscriptions? =
 
@@ -263,7 +274,7 @@ No. In Hide completely mode, the direct product URL returns a 404 page. You can 
 
 = How is country detection performed? =
 
-GeoBlock uses a 6-layer detection chain: (1) shipping address, (2) billing address, (3) WooCommerce session, (4) WordPress transient cache, (5) MaxMind GeoLite2 database via WooCommerce's built-in engine, (6) store base country fallback. Results are cached per session to avoid repeated lookups.
+GeoBlock uses a 6-layer detection chain: (1) shipping address, (2) billing address, (3) WooCommerce session, (4) WordPress transient cache, (5) WooCommerce IP geolocation (MaxMind database, or an outside service without it), (6) store base country fallback. Results are cached per session to avoid repeated lookups.
 
 = Does GeoBlock work with WooCommerce Blocks? =
 
@@ -277,6 +288,13 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 4. **Storefront** – The restriction message a visitor from a blocked country sees on the product page.
 
 == Changelog ==
+
+= 1.2.3 =
+* Security: Visitor IP headers are now trusted only from Cloudflare or your own proxy, so visitors can no longer fake their location with them.
+* Fixed: The country passed by Cloudflare or your web server's GeoIP module is now used. The `X-Country-Code` header is no longer counted.
+* Improved: The Status tab warns when a proxy's visitor IP is ignored, and when IP addresses go to an outside lookup service.
+* Changed: If your site is behind a public load balancer, or a proxy or CDN other than Cloudflare, add its address with the `geoblock_trusted_proxies` filter. Otherwise every visitor appears to come from the proxy.
+* Docs: Corrected the privacy and External Services information. Without a MaxMind database or a country header, WooCommerce sends the visitor's IP address to ipinfo.io or country.is.
 
 = 1.2.2 =
 * New: a first-order offer box (20% off with code WELCOME20) at the top of the PRO tab.
@@ -341,6 +359,9 @@ Yes. WooCommerce Blocks compatibility is declared. Cart and checkout protection 
 * Translation-ready with complete `.pot` file included.
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Security fix for faked visitor locations. Behind a load balancer or a CDN other than Cloudflare? Add it with the geoblock_trusted_proxies filter or all visitors will appear to come from it.
 
 = 1.2.2 =
 Adds six translations, lowers the minimum WordPress version to 6.0 and adds an offer on the PRO tab. No database changes – safe to update.

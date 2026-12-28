@@ -1217,3 +1217,16 @@ msgstr ""
 #: windcodex-geoblock.php:168
 msgid "Plugin activation failed"
 msgstr ""
+
+msgid "Your server or Cloudflare passes the visitor country in a request header."
+msgstr ""
+
+#, php-format
+msgid "No local country data found, so visitor IP addresses are sent to an outside lookup service. Add a free MaxMind license key in <a href=\"%s\">WooCommerce &rarr; Settings &rarr; Integration</a>, or turn on IP Geolocation in Cloudflare."
+msgstr ""
+
+msgid "A proxy sent a different visitor IP, which GeoBlock ignored because the proxy is not trusted. If your site is behind your own proxy or load balancer, add its address with the geoblock_trusted_proxies filter."
+msgstr ""
+
+msgid "Invalid product ID."
+msgstr ""

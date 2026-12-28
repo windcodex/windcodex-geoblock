@@ -54,6 +54,7 @@ class GeoBlock_Loader {
 		$shortcodes    = new GeoBlock_Shortcodes( $restrictions );
 		$compatibility = new GeoBlock_Compatibility( $restrictions );
 		$compatibility->init();
+		( new GeoBlock_Listings( $restrictions ) )->init();
 
 		// --- Admin hooks ---
 		$this->add_action( 'admin_menu',                      $admin, 'register_menu' );

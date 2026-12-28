@@ -17,6 +17,16 @@ class GeoBlock_Geolocation {
 	/** How long to cache the detected country (seconds) */
 	const CACHE_TTL = 3600; // 1 hour
 
+	/** Cloudflare's published ranges: https://www.cloudflare.com/ips/ */
+	const CLOUDFLARE_RANGES = array(
+		'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22',
+		'141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20',
+		'197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+		'104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+		'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32',
+		'2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+	);
+
 	// -- Public API -----------------------------------------------------
 
 	/**
@@ -96,32 +106,172 @@ class GeoBlock_Geolocation {
 	}
 
 	/**
-	 * Returns the current visitor's IP address, respecting common proxy headers.
+	 * Returns the current visitor's IP address.
+	 *
+	 * Forwarding headers can be typed by anyone, so they are only read when the
+	 * request comes from Cloudflare, from a proxy on a private address, or from
+	 * a proxy listed with the geoblock_trusted_proxies filter.
 	 *
 	 * @return string
 	 */
 	public function get_ip(): string {
-		// Check common proxy / load-balancer headers first.
-		$ip_headers = array(
-			'HTTP_CF_CONNECTING_IP', // Cloudflare
-			'HTTP_X_FORWARDED_FOR',
-			'HTTP_X_REAL_IP',
-			'REMOTE_ADDR',
-		);
+		return $this->resolve_visitor()['ip'];
+	}
 
-		foreach ( $ip_headers as $header ) {
-			if ( ! empty( $_SERVER[ $header ] ) ) {
-				// HTTP_X_FORWARDED_FOR can contain a comma-separated list.
-				$ip = sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) );
-				$ip = trim( explode( ',', $ip )[0] );
-				if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
-					return $ip;
+	/**
+	 * Country passed by the web server or by Cloudflare, if it can be trusted.
+	 *
+	 * @return string|null
+	 */
+	public function get_header_country(): ?string {
+		// Set by the web server's own GeoIP module; visitors cannot send it.
+		$country = strtoupper( $this->server_value( 'GEOIP_COUNTRY_CODE' ) );
+
+		if ( ! $this->is_known_country( $country ) ) {
+			/**
+			 * Filter whether Cloudflare's headers can be trusted on this request.
+			 * Return true if your server already restores the visitor IP
+			 * (mod_remoteip, nginx real_ip) and only Cloudflare can reach it.
+			 *
+			 * @param bool $trusted
+			 */
+			$trusted = (bool) apply_filters( 'geoblock_trust_cloudflare_headers', $this->resolve_visitor()['cloudflare'] );
+			$country = $trusted ? strtoupper( $this->server_value( 'HTTP_CF_IPCOUNTRY' ) ) : '';
+		}
+
+		return $this->is_known_country( $country ) ? $country : null;
+	}
+
+	/**
+	 * True when a forwarding header names a visitor IP that GeoBlock did not use.
+	 * Shown on the Status tab so a store behind an unlisted proxy can tell.
+	 *
+	 * @return bool
+	 */
+	public function has_ignored_forwarding_header(): bool {
+		$forwarded = $this->forwarded_for();
+		$claimed   = array_filter( array(
+			$this->clean_ip( $this->server_value( 'HTTP_CF_CONNECTING_IP' ) ),
+			$this->clean_ip( $this->server_value( 'HTTP_X_REAL_IP' ) ),
+			$forwarded ? end( $forwarded ) : '',
+		) );
+
+		return $claimed && ! in_array( $this->get_ip(), $claimed, true );
+	}
+
+	/**
+	 * Works out the visitor IP and whether the request came through Cloudflare.
+	 *
+	 * @return array{ip:string,cloudflare:bool}
+	 */
+	private function resolve_visitor(): array {
+		$remote     = $this->clean_ip( $this->server_value( 'REMOTE_ADDR' ) );
+		$hop        = $remote;
+		$cloudflare = $this->is_cloudflare_ip( $remote );
+
+		// Behind our own proxy: take the address it received the request from.
+		if ( ! $cloudflare && $remote && $this->is_trusted_proxy( $remote ) ) {
+			$received = '';
+			// Read right to left: entries on the left were sent by the client.
+			foreach ( array_reverse( $this->forwarded_for() ) as $entry ) {
+				if ( ! $this->is_trusted_proxy( $entry ) ) {
+					$received = $entry;
+					break;
 				}
+			}
+			if ( ! $received ) {
+				$received = $this->clean_ip( $this->server_value( 'HTTP_X_REAL_IP' ) );
+			}
+			if ( $received ) {
+				$hop        = $received;
+				$cloudflare = $this->is_cloudflare_ip( $received );
 			}
 		}
 
-		// Fall back to REMOTE_ADDR (may be private IP in localhost dev).
-		return sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1' ) );
+		if ( $cloudflare ) {
+			$client = $this->clean_ip( $this->server_value( 'HTTP_CF_CONNECTING_IP' ) );
+			$hop    = $client ?: $hop;
+		}
+
+		return array(
+			'ip'         => $hop ?: '127.0.0.1',
+			'cloudflare' => $cloudflare,
+		);
+	}
+
+	/** @return string[] Valid addresses in X-Forwarded-For, in header order. */
+	private function forwarded_for(): array {
+		$entries = explode( ',', $this->server_value( 'HTTP_X_FORWARDED_FOR' ) );
+		return array_values( array_filter( array_map( array( $this, 'clean_ip' ), $entries ) ) );
+	}
+
+	private function server_value( string $key ): string {
+		return isset( $_SERVER[ $key ] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) : '';
+	}
+
+	/** Strips a port or brackets and returns '' for anything that is not an IP. */
+	private function clean_ip( string $value ): string {
+		$value = trim( $value );
+		if ( preg_match( '/^\[([^\]]+)\](:\d+)?$/', $value, $m ) || preg_match( '/^([\d.]+):\d+$/', $value, $m ) ) {
+			$value = $m[1];
+		}
+		return filter_var( $value, FILTER_VALIDATE_IP ) ? $value : '';
+	}
+
+	private function is_trusted_proxy( string $ip ): bool {
+		// Private and reserved addresses are on the server's own network.
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+			return true;
+		}
+
+		/**
+		 * Public IPs or CIDR ranges of your own proxies or load balancers.
+		 *
+		 * @param string[] $ranges
+		 */
+		return $this->ip_in_ranges( $ip, (array) apply_filters( 'geoblock_trusted_proxies', array() ) );
+	}
+
+	private function is_cloudflare_ip( string $ip ): bool {
+		return $this->ip_in_ranges( $ip, self::CLOUDFLARE_RANGES );
+	}
+
+	/**
+	 * @param string   $ip     IPv4 or IPv6 address.
+	 * @param string[] $ranges Addresses or CIDR ranges.
+	 */
+	private function ip_in_ranges( string $ip, array $ranges ): bool {
+		$address = filter_var( $ip, FILTER_VALIDATE_IP ) ? inet_pton( $ip ) : false;
+		if ( false === $address ) {
+			return false;
+		}
+
+		foreach ( $ranges as $range ) {
+			$parts  = explode( '/', (string) $range, 2 );
+			$subnet = filter_var( $parts[0], FILTER_VALIDATE_IP ) ? inet_pton( $parts[0] ) : false;
+			if ( false === $subnet || strlen( $subnet ) !== strlen( $address ) ) {
+				continue;
+			}
+
+			$bits  = isset( $parts[1] ) ? (int) $parts[1] : strlen( $subnet ) * 8;
+			$bytes = intdiv( $bits, 8 );
+			if ( substr( $address, 0, $bytes ) !== substr( $subnet, 0, $bytes ) ) {
+				continue;
+			}
+
+			$rest = $bits % 8;
+			$mask = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
+			if ( 0 === $rest || ( ord( $address[ $bytes ] ) & $mask ) === ( ord( $subnet[ $bytes ] ) & $mask ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Cloudflare sends XX for unknown and T1 for Tor. */
+	private function is_known_country( string $code ): bool {
+		return 'XX' !== $code && $this->is_valid_country_code( $code );
 	}
 
 	// -- Test as country (admin only) -----------------------------------
@@ -299,6 +449,12 @@ class GeoBlock_Geolocation {
 	 * @return string|null
 	 */
 	private function detect_via_wc_geolocation(): ?string {
+		// WooCommerce skips these headers when it is given an IP, so read them here.
+		$header_country = $this->get_header_country();
+		if ( $header_country ) {
+			return $header_country;
+		}
+
 		if ( ! class_exists( 'WC_Geolocation' ) ) {
 			return null;
 		}
@@ -328,6 +484,9 @@ class GeoBlock_Geolocation {
 		if ( ! $customer instanceof WC_Customer ) {
 			return null;
 		}
+		if ( ! $this->has_address( 'billing' ) ) {
+			return null;
+		}
 		$country = strtoupper( (string) $customer->get_billing_country() );
 		if ( $country && $this->is_valid_country_code( $country ) ) {
 			return $country;
@@ -350,11 +509,38 @@ class GeoBlock_Geolocation {
 		if ( ! $customer instanceof WC_Customer ) {
 			return null;
 		}
+		if ( ! $this->has_address( 'shipping' ) ) {
+			return null;
+		}
 		$country = strtoupper( (string) $customer->get_shipping_country() );
 		if ( $country && $this->is_valid_country_code( $country ) ) {
 			return $country;
 		}
 		return null;
+	}
+
+	/**
+	 * Whether the signed-in customer really has this address. WooCommerce fills
+	 * in a default country for one who never gave an address.
+	 *
+	 * @param string $type 'shipping' or 'billing'.
+	 */
+	public function has_address( string $type ): bool {
+		if ( '' !== (string) get_user_meta( get_current_user_id(), $type . '_country', true ) ) {
+			return true;
+		}
+		$wc       = function_exists( 'WC' ) ? WC() : null;
+		$customer = $wc ? $wc->customer : null;
+		if ( ! $customer instanceof WC_Customer ) {
+			return false;
+		}
+		// Typed in during this visit, at checkout or in the shipping calculator.
+		foreach ( array( 'postcode', 'city', 'address_1' ) as $field ) {
+			if ( '' !== trim( (string) $customer->{"get_{$type}_{$field}"}() ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** @return string|null */
@@ -363,14 +549,18 @@ class GeoBlock_Geolocation {
 		if ( ! $wc || ! $wc->session ) {
 			return null;
 		}
-		$country = $wc->session->get( self::CACHE_KEY );
+		// Kept with the address it was detected from, so a new IP is looked up again.
+		list( $country, $ip ) = array_pad( explode( '|', (string) $wc->session->get( self::CACHE_KEY ), 2 ), 2, '' );
+		if ( md5( $this->get_ip() ) !== $ip ) {
+			return null;
+		}
 		return ( $country && $this->is_valid_country_code( $country ) ) ? $country : null;
 	}
 
 	private function store_in_session( string $country ): void {
 		$wc = function_exists( 'WC' ) ? WC() : null;
 		if ( $wc && $wc->session ) {
-			$wc->session->set( self::CACHE_KEY, $country );
+			$wc->session->set( self::CACHE_KEY, $country . '|' . md5( $this->get_ip() ) );
 		}
 	}
 

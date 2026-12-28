@@ -48,3 +48,5 @@ $wpdb->query(
 		'_geoblock_rules'
 	)
 );
+
+delete_option( 'geoblock_list_version' );

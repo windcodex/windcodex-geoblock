@@ -82,14 +82,12 @@ class GeoBlock_Health {
 	private function check_ip_data_source(): array {
 		$label = __( 'IP country data', 'windcodex-geoblock' );
 
-		foreach ( array( 'HTTP_CF_IPCOUNTRY', 'GEOIP_COUNTRY_CODE', 'HTTP_X_COUNTRY_CODE' ) as $header ) {
-			if ( ! empty( $_SERVER[ $header ] ) ) {
-				return array(
-					'label'  => $label,
-					'status' => 'ok',
-					'detail' => __( 'Your host or CDN passes the visitor country in a request header.', 'windcodex-geoblock' ),
-				);
-			}
+		if ( $this->geo->get_header_country() ) {
+			return array(
+				'label'  => $label,
+				'status' => 'ok',
+				'detail' => __( 'Your server or Cloudflare passes the visitor country in a request header.', 'windcodex-geoblock' ),
+			);
 		}
 
 		$maxmind     = (array) get_option( 'woocommerce_maxmind_geolocation_settings', array() );
@@ -117,7 +115,7 @@ class GeoBlock_Health {
 			'status' => 'warn',
 			'detail' => sprintf(
 				/* translators: %s: WooCommerce integration settings URL */
-				__( 'No country data source found. Add a free MaxMind license key in <a href="%s">WooCommerce &rarr; Settings &rarr; Integration</a>, or use a host/CDN (such as Cloudflare) that passes the visitor country.', 'windcodex-geoblock' ),
+				__( 'No local country data found, so visitor IP addresses are sent to an outside lookup service. Add a free MaxMind license key in <a href="%s">WooCommerce &rarr; Settings &rarr; Integration</a>, or turn on IP Geolocation in Cloudflare.', 'windcodex-geoblock' ),
 				esc_url( admin_url( 'admin.php?page=wc-settings&tab=integration' ) )
 			),
 		);
@@ -184,6 +182,14 @@ class GeoBlock_Health {
 			$ip,
 			$this->geo->get_detection_source()
 		);
+
+		if ( $this->geo->has_ignored_forwarding_header() ) {
+			return array(
+				'label'  => $label,
+				'status' => 'warn',
+				'detail' => $detail . ' - ' . __( 'A proxy sent a different visitor IP, which GeoBlock ignored because the proxy is not trusted. If your site is behind your own proxy or load balancer, add its address with the geoblock_trusted_proxies filter.', 'windcodex-geoblock' ),
+			);
+		}
 
 		if ( ! $is_public_ip ) {
 			return array(
